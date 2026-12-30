@@ -1,0 +1,677 @@
+{
+  "shared": {
+    "about": {
+      "eyebrow": "WHO WE ARE",
+      "heading": "Industrial land for growing enterprises",
+      "highlight": "growing enterprises",
+      "paragraphs": [
+        "BhumeX brings together land acquisition, development planning and commercial coordination for industrial projects across Tamil Nadu. Our portfolio spans five strategic sites covering 560 acres, supporting a range of potential industrial, manufacturing and logistics applications.",
+        "What needs to happen on this land every day? The answer guides how we assess each site, from the first truck entering the gate to the space a business may need for its next production line."
+      ],
+      "stats": [
+        { "value": "560", "label": "Acres Across the Portfolio" },
+        { "value": "05", "label": "Industrial Projects" },
+        { "value": "05", "label": "Project Execution Stages" },
+        { "value": "02", "label": "Proposed Development Phases at Kunnavakkam" }
+      ],
+      "approachPoints": [
+        "Strategic land identification",
+        "Survey and due diligence",
+        "Infrastructure and master planning",
+        "Commercial coordination",
+        "Project settlement"
+      ]
+    },
+    "publicationNote": "Availability, surveyed acreage, service scope and statutory approvals are subject to verification against official records. Conceptual layouts are illustrative only and are not surveyed engineering drawings."
+  },
+  "properties": {
+    "eyebrow": "OUR PROPERTIES",
+    "heading": "Five industrial sites across Tamil Nadu",
+    "highlight": "Tamil Nadu",
+    "intro": "Explore 560 acres across five strategic locations, from a 50-acre manufacturing and logistics site in Sriperumbudur to a proposed two-phase industrial development in Kunnavakkam.",
+    "stats": [
+      { "value": "05", "label": "Industrial Projects" },
+      { "value": "560", "label": "Total Acres" },
+      { "value": "50–200", "label": "Acres per Project" }
+    ],
+    "comparisonHeading": "Find the right site for your expansion",
+    "comparisonAsset": "/assets/bhumex/graphics/site-comparison.svg",
+    "comparisonAlt": "Kunnavakkam 200 acres, Mannur 137, Valasaivettikadu 105, Melnallathur 68 and Pondur 50.",
+    "comparisonCaption": "Indicative project area in acres. Verify surveyed boundaries and availability before commitment.",
+    "items": [
+      {
+        "slug": "kunnavakkam",
+        "name": "Kunnavakkam",
+        "location": "Kunnavakkam–Varanavasi, Tamil Nadu",
+        "acres": "200 Acres",
+        "numericAcres": 200,
+        "category": "Phased Industrial Development",
+        "shortDescription": "Plan for growth in stages. The Kunnavakkam–Varanavasi proposal divides the site into two 100-acre phases, allowing manufacturers to evaluate their initial facility alongside future expansion.",
+        "asset": "/assets/bhumex/web/kunnavakkam-varanavasi.webp",
+        "assetAlt": "Blue and gold areas outlined beside a road in the Kunnavakkam–Varanavasi concept.",
+        "assetCaption": "Concept illustration only. Boundaries, areas, access and features may differ from surveyed conditions.",
+        "overview": "The Kunnavakkam–Varanavasi industrial land proposal spans 200 acres organised into two 100-acre phases. Designed for large manufacturers and industrial park planners, it enables immediate plant setup in Phase 1 while reserving contiguous expansion space for Phase 2.",
+        "locationInfo": "Positioned along the Kunnavakkam–Varanavasi corridor in Tamil Nadu with road frontage shown in the concept illustration.",
+        "developmentPotential": "Suitable for multi-phase manufacturing campuses, supplier ecosystems, heavy assembly units and long-horizon industrial expansion.",
+        "highlights": [
+          "200 total acres split into two 100-acre proposed phases",
+          "Contiguous layout supporting staged capital deployment",
+          "Designed for large-footprint industrial and logistics users",
+          "Concept plan separates Phase 1 operations from Phase 2 reserve"
+        ],
+        "siteVisitQuestions": [
+          "Which phase matches your Year 1 footprint versus Year 3–5 expansion?",
+          "What road width and turning radius do your inbound and outbound trucks require?",
+          "What power load and water capacity should be verified during due diligence?"
+        ],
+        "relatedInsights": ["phased-industrial-land", "choosing-a-site", "title-and-use"]
+      },
+      {
+        "slug": "pondur",
+        "name": "Pondur",
+        "location": "Sriperumbudur Corridor, Tamil Nadu",
+        "acres": "50 Acres",
+        "numericAcres": 50,
+        "category": "Manufacturing and Logistics",
+        "shortDescription": "Located in Sriperumbudur, Pondur presents opportunities for engineering firms, electronics manufacturers, component suppliers, warehousing and third-party logistics operations.",
+        "asset": "/assets/bhumex/web/regional-map.webp",
+        "assetAlt": "Regional graphic marking the five BhumeX project locations in Tamil Nadu including Pondur.",
+        "assetCaption": "Regional context only. A dedicated Pondur plot layout is unavailable; request a verified meeting point before travelling.",
+        "overview": "Pondur offers a focused 50-acre footprint within the Sriperumbudur industrial belt. Its compact scale suits single-enterprise manufacturing plants, electronics assembly, precision engineering units and regional distribution centres.",
+        "locationInfo": "Situated in the Sriperumbudur corridor; the regional map provides geographic context across all five BhumeX locations.",
+        "developmentPotential": "Well suited to mid-sized manufacturing facilities, component suppliers, warehousing and third-party logistics (3PL) operations.",
+        "highlights": [
+          "50-acre contiguous industrial and logistics opportunity",
+          "Positioned within the established Sriperumbudur manufacturing belt",
+          "Right-sized for engineering, electronics and component units",
+          "Supports warehousing and regional 3PL distribution workflows"
+        ],
+        "siteVisitQuestions": [
+          "Do you require a single-user campus or multi-bay warehouse configuration?",
+          "What approach-road width and dock count does your fleet need?",
+          "Should our team arrange a verified meeting point and survey walk-through?"
+        ],
+        "relatedInsights": ["pondur-supplier-or-warehouse", "choosing-a-site", "last-mile-access"]
+      },
+      {
+        "slug": "valasaivettikadu",
+        "name": "Valasaivettikadu",
+        "location": "Valasaivettikadu Industrial Belt, Tamil Nadu",
+        "acres": "105 Acres",
+        "numericAcres": 105,
+        "category": "Automotive Supply and Logistics",
+        "shortDescription": "A road-facing industrial land proposal for businesses evaluating large-scale automotive supply, manufacturing and logistics operations.",
+        "asset": "/assets/bhumex/web/valasaivettikadu.webp",
+        "assetAlt": "Valasaivettikadu layout showing internal roads, a pond and areas marked private land.",
+        "assetCaption": "Concept illustration only. Boundaries, areas, access and features may differ from surveyed conditions.",
+        "overview": "Valasaivettikadu is a 105-acre road-facing industrial proposal featuring internal road planning and clear demarcation of surrounding private land and water features in the concept drawing.",
+        "locationInfo": "Located in an active automotive and logistics corridor with direct road access shown in the concept layout.",
+        "developmentPotential": "Targeted at automotive component suppliers, Tier-1/Tier-2 ancillary units, regional fulfilment hubs and industrial parks.",
+        "highlights": [
+          "105-acre road-facing industrial land proposal",
+          "Concept layout illustrates internal road alignment and site features",
+          "Sized for automotive supply chains and regional logistics hubs",
+          "Supports single large occupier or subdivided industrial plots"
+        ],
+        "siteVisitQuestions": [
+          "How do internal road alignments and setbacks affect your building footprint?",
+          "Are any adjacent private parcels or water bodies relevant to your buffer plan?",
+          "What phased handover timeline aligns with your plant commissioning?"
+        ],
+        "relatedInsights": ["reading-a-concept-plan", "choosing-a-site", "industrial-land-costs"]
+      },
+      {
+        "slug": "melnallathur",
+        "name": "Melnallathur",
+        "location": "Melnallathur, Thiruvallur Belt, Tamil Nadu",
+        "acres": "68 Acres",
+        "numericAcres": 68,
+        "category": "Manufacturing and Distribution",
+        "shortDescription": "An industrial development proposal for businesses evaluating manufacturing facilities, distribution networks and efficient movement of incoming materials and finished goods.",
+        "asset": "/assets/bhumex/web/melnallathur.webp",
+        "assetAlt": "Melnallathur layout with six labelled areas and a small location inset.",
+        "assetCaption": "Concept illustration only. Boundaries, areas, access and features may differ from surveyed conditions.",
+        "overview": "Melnallathur comprises 68 acres arranged across six conceptual areas in the Thiruvallur industrial corridor, designed for manufacturing plants and regional distribution networks.",
+        "locationInfo": "Situated along the Melnallathur–Thiruvallur industrial belt with regional connectivity.",
+        "developmentPotential": "Ideal for discrete manufacturing, assembly facilities, regional warehousing and outbound freight operations.",
+        "highlights": [
+          "68-acre industrial development proposal",
+          "Concept plan divides the footprint into six structured zones",
+          "Supports efficient inbound raw-material and outbound finished-goods flow",
+          "Positioned within an established Thiruvallur manufacturing corridor"
+        ],
+        "siteVisitQuestions": [
+          "Can loaded heavy vehicles navigate the last-mile turns into your gate?",
+          "Would your facility use the full 68 acres or one or more conceptual zones?",
+          "What utility and drainage clearances are required for your process?"
+        ],
+        "relatedInsights": ["last-mile-access", "choosing-a-site", "title-and-use"]
+      },
+      {
+        "slug": "mannur",
+        "name": "Mannur",
+        "location": "Mannur–Sriperumbudur–Thiruvallur Corridor, Tamil Nadu",
+        "acres": "137 Acres",
+        "numericAcres": 137,
+        "category": "Heavy Industry and Freight",
+        "shortDescription": "A large industrial land proposal with a conceptual layout featuring nine areas connected by proposed internal roads, offering potential for heavy manufacturing and freight operations.",
+        "asset": "/assets/bhumex/web/mannur.webp",
+        "assetAlt": "Mannur layout showing nine areas connected by a proposed road network.",
+        "assetCaption": "Concept illustration only. Boundaries, areas, access and features may differ from surveyed conditions.",
+        "overview": "Mannur is a 137-acre industrial land proposal whose conceptual master plan organises nine plots around a proposed 60 ft internal road network, balancing usable industrial footprint with heavy-vehicle circulation.",
+        "locationInfo": "Positioned on the Mannur–Sriperumbudur–Thiruvallur industrial corridor in Tamil Nadu.",
+        "developmentPotential": "Suited to heavy manufacturing, multi-unit industrial parks, container/freight yards and large-scale logistics complexes.",
+        "highlights": [
+          "137 gross acres with nine connected conceptual areas",
+          "Proposed internal road network planned for heavy-freight movement",
+          "Clear distinction between gross land area and net usable plot area",
+          "Scalable for single heavy-industry plants or multi-plot parks"
+        ],
+        "siteVisitQuestions": [
+          "How much net usable acreage does your production floor and yard require?",
+          "What axle-load and turning-radius standards do your freight vehicles use?",
+          "Would you prefer an individual plot or combined multi-plot allocation?"
+        ],
+        "relatedInsights": ["gross-and-usable-acres", "choosing-a-site", "project-timeline"]
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "OUR SERVICES",
+    "heading": "From the first survey to final settlement",
+    "highlight": "final settlement",
+    "intro": "BhumeX coordinates the different stages of industrial land acquisition and development, bringing together site evaluation, infrastructure planning and commercial coordination.",
+    "roadmapHeading": "Our project execution process",
+    "roadmapAsset": "/assets/bhumex/graphics/project-stages.svg",
+    "roadmapAlt": "Target months for acquisition 1–2, development 2–5, marketing 3–7, realisation 5–8 and closure 8–9.",
+    "timingDisclaimer": "Illustrative schedule. Actual timing depends on statutory approvals, due diligence findings and market conditions.",
+    "stages": [
+      { "name": "Acquire", "months": "Months 1–2" },
+      { "name": "Develop", "months": "Months 2–5" },
+      { "name": "Market", "months": "Months 3–7" },
+      { "name": "Realise", "months": "Months 5–8" },
+      { "name": "Close", "months": "Months 8–9" }
+    ],
+    "items": [
+      {
+        "number": "01",
+        "slug": "land-acquisition",
+        "title": "Land Acquisition and Due Diligence",
+        "summary": "Evaluate land records, surveyed boundaries and ownership documentation to identify potential issues before acquisition.",
+        "asset": "/assets/bhumex/web/regional-map.webp",
+        "assetAlt": "Regional graphic marking the five BhumeX project locations in Tamil Nadu.",
+        "assetCaption": "Regional context used when shortlisting sites by corridor and access.",
+        "scope": [
+          "Land identification",
+          "Survey and boundary coordination",
+          "Title-document review",
+          "Land conversion requirements",
+          "Registration planning"
+        ],
+        "preparation": [
+          "Required acreage, expansion horizon and preferred Tamil Nadu corridor",
+          "Zoning and industrial classification needs for your operations",
+          "Target possession window and internal legal review checklist"
+        ],
+        "cta": "Discuss land acquisition"
+      },
+      {
+        "number": "02",
+        "slug": "development-planning",
+        "title": "Master Planning and Infrastructure",
+        "summary": "Plan buildings, roads and utilities together to support operational requirements and future expansion.",
+        "asset": "/assets/bhumex/web/valasaivettikadu.webp",
+        "assetAlt": "Valasaivettikadu layout showing internal roads, a pond and areas marked private land.",
+        "assetCaption": "Worked concept example illustrating internal road alignment, private land boundaries and water features.",
+        "scope": [
+          "Master planning",
+          "Phased development",
+          "Internal road planning",
+          "Utility requirements",
+          "Development approvals"
+        ],
+        "preparation": [
+          "Preliminary plant layout, loading-bay count and truck turning requirements",
+          "Estimated power load, water demand and effluent/drainage parameters",
+          "Phasing plan separating immediate construction from future reserve"
+        ],
+        "cta": "Plan site infrastructure"
+      },
+      {
+        "number": "03",
+        "slug": "project-marketing",
+        "title": "Project Marketing and Site Visits",
+        "summary": "Connect industrial land opportunities with relevant businesses through targeted communication and organised site visits.",
+        "asset": "/assets/bhumex/web/industrial-highway.webp",
+        "assetAlt": "A divided highway running between industrial buildings and open land.",
+        "assetCaption": "Illustrative industrial setting for corridor positioning and buyer outreach.",
+        "scope": [
+          "Project positioning",
+          "Branding",
+          "Digital marketing",
+          "Buyer outreach",
+          "Site visit coordination"
+        ],
+        "preparation": [
+          "Verified project brief, concept drawings and access details",
+          "Target occupier profile (manufacturing, logistics, automotive or electronics)",
+          "On-site walk-through protocol and technical briefing pack"
+        ],
+        "cta": "Coordinate project marketing"
+      },
+      {
+        "number": "04",
+        "slug": "transaction-coordination",
+        "title": "Negotiation and Transaction Coordination",
+        "summary": "Bring clarity to commercial discussions through coordinated documentation, booking conditions and payment milestones.",
+        "asset": null,
+        "assetAlt": "",
+        "assetCaption": "",
+        "scope": [
+          "Commercial negotiations",
+          "Booking coordination",
+          "Transaction documentation",
+          "Payment milestones"
+        ],
+        "preparation": [
+          "Board or investment-committee term sheet parameters",
+          "Agreed milestone conditions tied to diligence and survey sign-offs",
+          "Designated legal and finance points of contact for documentation"
+        ],
+        "cta": "Align transaction terms"
+      },
+      {
+        "number": "05",
+        "slug": "closure-settlement",
+        "title": "Project Closure and Settlement",
+        "summary": "Coordinate outstanding transactions, collections and documentation through the final stages of project settlement.",
+        "asset": null,
+        "assetAlt": "",
+        "assetCaption": "",
+        "scope": [
+          "Balance sales review",
+          "Collection tracking",
+          "Capital recovery coordination",
+          "Settlement coordination"
+        ],
+        "preparation": [
+          "Final reconciliation of executed agreements and payment schedules",
+          "Outstanding registration, handover and compliance records",
+          "Closure sign-off checklist across stakeholders"
+        ],
+        "cta": "Plan project settlement"
+      }
+    ]
+  },
+  "land": {
+    "eyebrow": "STRATEGIC LAND SOLUTIONS",
+    "heading": "The right land for your next expansion",
+    "highlight": "next expansion",
+    "intro": "BhumeX brings together industrial land identification, acquisition coordination and development planning across Tamil Nadu. Our approach considers location, accessibility, usable acreage, infrastructure requirements and long-term expansion potential.",
+    "heroAsset": "/assets/bhumex/web/industrial-highway.webp",
+    "heroAlt": "A divided highway running between industrial buildings and open land.",
+    "heroCaption": "Illustrative industrial setting. Site identity has not been verified.",
+    "applicationsAsset": "/assets/bhumex/web/industrial-district.webp",
+    "applicationsAlt": "Aerial illustration of warehouses and industrial buildings beside a highway.",
+    "applicationsCaption": "Illustrative industrial setting showing warehouses and production facilities.",
+    "applications": [
+      { "number": "01", "title": "Manufacturing", "desc": "Production facilities, assembly lines and future expansion." },
+      { "number": "02", "title": "Warehousing and Logistics", "desc": "Distribution centres, storage facilities and freight movement." },
+      { "number": "03", "title": "Automotive and Ancillary Units", "desc": "Component manufacturing and supplier operations." },
+      { "number": "04", "title": "Engineering and Electronics", "desc": "Assembly, inspection and equipment-intensive facilities." },
+      { "number": "05", "title": "Heavy Industry", "desc": "Large manufacturing facilities and heavy vehicle operations." },
+      { "number": "06", "title": "Supplier Parks and Light Industry", "desc": "Multiple industrial units with coordinated infrastructure." }
+    ],
+    "assembly": {
+      "heading": "From scattered parcels to planned development",
+      "leftTitle": "Scattered Parcels",
+      "leftAsset": "/assets/bhumex/web/scattered-parcels.webp",
+      "leftAlt": "Three separated land parcels outlined in yellow.",
+      "leftCaption": "Illustrative land arrangement only. No specific property is depicted.",
+      "leftPoints": [
+        "Multiple landowners",
+        "Separate ownership records",
+        "Irregular boundaries",
+        "Access coordination",
+        "Land assembly requirements"
+      ],
+      "rightTitle": "Planned Industrial Layout",
+      "rightAsset": "/assets/bhumex/web/industrial-land-single-road.webp",
+      "rightAlt": "Irregular plots on either side of one shared access road.",
+      "rightCaption": "Illustrative land arrangement only. No specific property is depicted.",
+      "rightPoints": [
+        "Coordinated land planning",
+        "Defined plot boundaries",
+        "Proposed internal connectivity",
+        "Infrastructure planning",
+        "Future expansion considerations"
+      ]
+    },
+    "usableArea": {
+      "heading": "Beyond the total acreage",
+      "asset": "/assets/bhumex/web/mannur.webp",
+      "assetAlt": "Mannur layout showing nine areas connected by a proposed road network.",
+      "assetCaption": "Conceptual layout only. Boundaries, areas, access and features may differ from surveyed conditions.",
+      "points": [
+        { "label": "Gross land area", "desc": "The headline extent of the site before internal deductions." },
+        { "label": "Usable land area", "desc": "Net buildable footprint available for production buildings and yards." },
+        { "label": "Internal roads", "desc": "Corridors reserved for truck movement and plot access." },
+        { "label": "Common infrastructure", "desc": "Utility corridors, substations, drainage and water reserves." },
+        { "label": "Setbacks", "desc": "Perimeter and road buffers required under planning norms." },
+        { "label": "Vehicle movement", "desc": "Turning radii, queuing lanes and loading aprons." },
+        { "label": "Future expansion space", "desc": "Contiguous reserve held for subsequent production lines." }
+      ]
+    },
+    "criteria": [
+      { "number": "01", "title": "Land and Location", "desc": "Site boundaries, available area, surrounding industrial activity and expansion potential." },
+      { "number": "02", "title": "Road and Logistics", "desc": "Approach roads, truck movement, internal circulation and freight accessibility." },
+      { "number": "03", "title": "Power and Utilities", "desc": "Power requirements, water availability and infrastructure planning." },
+      { "number": "04", "title": "Legal and Compliance", "desc": "Title verification, survey records, land classification and approval requirements." },
+      { "number": "05", "title": "Environment and Planning", "desc": "Drainage, water features, setbacks and applicable environmental requirements." }
+    ],
+    "process": [
+      "Requirement Assessment",
+      "Site Identification",
+      "Survey and Due Diligence",
+      "Development Planning",
+      "Commercial Coordination",
+      "Settlement"
+    ],
+    "relatedInsightSlugs": ["reading-a-concept-plan", "gross-and-usable-acres", "title-and-use"]
+  },
+  "insights": {
+    "eyebrow": "BHUMEX INSIGHTS",
+    "heading": "Understanding industrial land in Tamil Nadu",
+    "highlight": "Tamil Nadu",
+    "intro": "How much of a site can you build on? Can your trucks reach the gate? Explore practical guides designed to help businesses compare industrial locations, understand development plans and prepare for land acquisition.",
+    "categories": [
+      "All Insights",
+      "Site Selection",
+      "Expansion Planning",
+      "Operations",
+      "Site Planning",
+      "Logistics",
+      "Area Planning",
+      "Due Diligence",
+      "Commercial Planning",
+      "Project Delivery"
+    ],
+    "featuredSlug": "choosing-a-site",
+    "featuredAsset": "/assets/bhumex/web/industrial-highway.webp",
+    "articles": [
+      {
+        "slug": "choosing-a-site",
+        "category": "Site Selection",
+        "title": "Which of the five sites fits your operation?",
+        "summary": "Compare Kunnavakkam, Mannur, Valasaivettikadu, Melnallathur and Pondur by acreage, phasing and industrial use case.",
+        "asset": "/assets/bhumex/graphics/site-comparison.svg",
+        "assetAlt": "Kunnavakkam 200 acres, Mannur 137, Valasaivettikadu 105, Melnallathur 68 and Pondur 50.",
+        "assetCaption": "Indicative project area in acres across the five BhumeX sites.",
+        "sections": [
+          {
+            "heading": "Start with operational footprint, not just headline acres",
+            "body": "Choosing between 50 and 200 acres begins with what needs to happen on the floor every day: inbound material staging, production flow, finished-goods storage and truck turning space."
+          },
+          {
+            "heading": "Compare projects by the question they answer",
+            "body": "Pondur (50 acres) suits focused manufacturing or 3PL operations in Sriperumbudur. Melnallathur (68 acres) fits manufacturing and regional distribution. Valasaivettikadu (105 acres) targets automotive supply and logistics. Mannur (137 acres) serves heavy industry and freight, while Kunnavakkam (200 acres) offers two 100-acre phases for staged growth."
+          },
+          {
+            "heading": "Validate access and utilities early",
+            "body": "Before shortlisting, align your shortlist against approach-road width, power load, water availability and whether you need single-phase handover or multi-phase reserve."
+          }
+        ],
+        "relatedLinks": [
+          { "label": "Compare all five properties", "to": "/properties" },
+          { "label": "Explore land selection criteria", "to": "/land" }
+        ]
+      },
+      {
+        "slug": "phased-industrial-land",
+        "category": "Expansion Planning",
+        "title": "When two 100-acre phases make sense",
+        "summary": "How dividing a 200-acre industrial site into two 100-acre phases helps manufacturers align land commitment with production ramp-up.",
+        "asset": "/assets/bhumex/web/kunnavakkam-varanavasi.webp",
+        "assetAlt": "Blue and gold areas outlined beside a road in the Kunnavakkam–Varanavasi concept.",
+        "assetCaption": "Concept illustration of the Kunnavakkam–Varanavasi two-phase layout.",
+        "sections": [
+          {
+            "heading": "Plan the first opening without locking out growth",
+            "body": "Large industrial expansions rarely deploy 100% of their footprint on day one. A two-phase 100-acre structure lets an enterprise build its primary plant first while keeping contiguous land adjacent for Phase 2."
+          },
+          {
+            "heading": "Keep shared utilities and road frontage coherent",
+            "body": "Separating phases works best when internal roads, storm-water drainage and utility corridors are laid out across the whole 200-acre concept from the start."
+          }
+        ],
+        "relatedLinks": [
+          { "label": "View Kunnavakkam (200 Acres)", "to": "/properties/kunnavakkam" },
+          { "label": "Master planning & infrastructure", "to": "/services/development-planning" }
+        ]
+      },
+      {
+        "slug": "pondur-supplier-or-warehouse",
+        "category": "Operations",
+        "title": "One Pondur site, two different layout tests",
+        "summary": "Evaluating a 50-acre Sriperumbudur parcel for precision manufacturing versus third-party logistics and warehousing.",
+        "asset": "/assets/bhumex/web/regional-map.webp",
+        "assetAlt": "Regional graphic marking the five BhumeX project locations in Tamil Nadu.",
+        "assetCaption": "Regional context only. Request a verified meeting point before visiting Pondur.",
+        "sections": [
+          {
+            "heading": "A shared site visit with two different checklists",
+            "body": "A 50-acre site in Sriperumbudur behaves very differently depending on whether it houses a component plant or a high-throughput warehouse. Manufacturing prioritises uninterrupted floor spans and power stability; 3PL prioritises dock count, apron depth and truck queuing."
+          },
+          {
+            "heading": "Verify coordinates before travelling",
+            "body": "Because no dedicated Pondur plot plan is published in the concept kit, site visits should begin with a verified meeting point and survey boundary walk-through."
+          }
+        ],
+        "relatedLinks": [
+          { "label": "View Pondur (50 Acres)", "to": "/properties/pondur" },
+          { "label": "Land acquisition & due diligence", "to": "/services/land-acquisition" }
+        ]
+      },
+      {
+        "slug": "reading-a-concept-plan",
+        "category": "Site Planning",
+        "title": "How to read a concept plan before a site visit",
+        "summary": "What road markings, private-land labels and water features in an early concept drawing tell you—and what still requires field verification.",
+        "asset": "/assets/bhumex/web/valasaivettikadu.webp",
+        "assetAlt": "Valasaivettikadu layout showing internal roads, a pond and areas marked private land.",
+        "assetCaption": "Concept illustration only. Boundaries, areas, access and features may differ from surveyed conditions.",
+        "sections": [
+          {
+            "heading": "Follow the outline, roads and exclusions",
+            "body": "A concept drawing shows proposed internal connectivity, adjacent private land and existing features like ponds or drainage channels. Treat it as a planning guide rather than a surveyed engineering drawing."
+          },
+          {
+            "heading": "Separate conceptual zones from surveyed boundaries",
+            "body": "Before committing capital, reconcile every conceptual plot label against official FMB sketches, patta records and an on-ground total-station survey."
+          }
+        ],
+        "relatedLinks": [
+          { "label": "View Valasaivettikadu (105 Acres)", "to": "/properties/valasaivettikadu" },
+          { "label": "Explore Land Solutions", "to": "/land" }
+        ]
+      },
+      {
+        "slug": "last-mile-access",
+        "category": "Logistics",
+        "title": "Can a loaded truck reach the factory gate?",
+        "summary": "Why approach roads, turning radii and gate setbacks matter just as much as highway proximity when evaluating industrial parcels.",
+        "asset": "/assets/bhumex/web/melnallathur.webp",
+        "assetAlt": "Melnallathur layout with six labelled areas and a small location inset.",
+        "assetCaption": "Melnallathur concept layout. Verify approach-road widths and turning clearances on site.",
+        "sections": [
+          {
+            "heading": "Walk the turns before signing",
+            "body": "A site close to a major corridor can still create daily bottlenecks if the final stretch has sharp turns, overhead utility constraints or narrow shoulders for 40-foot containers."
+          },
+          {
+            "heading": "Check queuing space inside the gate",
+            "body": "Plan gatehouse setbacks and internal aprons so inbound trucks clear the public road immediately without blocking corridor traffic."
+          }
+        ],
+        "relatedLinks": [
+          { "label": "View Melnallathur (68 Acres)", "to": "/properties/melnallathur" },
+          { "label": "Project marketing & site visits", "to": "/services/project-marketing" }
+        ]
+      },
+      {
+        "slug": "gross-and-usable-acres",
+        "category": "Area Planning",
+        "title": "How much of a 137-acre site can you use?",
+        "summary": "Understanding the gap between gross land area and net buildable acreage after internal roads, setbacks and common utilities.",
+        "asset": "/assets/bhumex/web/mannur.webp",
+        "assetAlt": "Mannur layout showing nine areas connected by a proposed road network.",
+        "assetCaption": "Mannur conceptual layout illustrating internal road deductions and net plot areas.",
+        "sections": [
+          {
+            "heading": "Read the headline area first, then subtract infrastructure",
+            "body": "On any multi-plot industrial layout, gross acreage includes internal roads, storm-water channels, utility corridors and perimeter setbacks. Net usable area is what remains for factory sheds, docks and yards."
+          },
+          {
+            "heading": "Match plot geometry to building efficiency",
+            "body": "Rectangular plots along a coordinated internal road network reduce wasted corners and simplify crane bays, racking layouts and fire-tender access."
+          }
+        ],
+        "relatedLinks": [
+          { "label": "View Mannur (137 Acres)", "to": "/properties/mannur" },
+          { "label": "Beyond total acreage on Land", "to": "/land" }
+        ]
+      },
+      {
+        "slug": "title-and-use",
+        "category": "Due Diligence",
+        "title": "Three records to compare before buying industrial land",
+        "summary": "Cross-checking ownership title, survey boundaries and land-use classification before moving into commercial negotiations.",
+        "asset": "/assets/bhumex/web/industrial-highway.webp",
+        "assetAlt": "A divided highway running between industrial buildings and open land.",
+        "assetCaption": "Illustrative industrial corridor setting.",
+        "sections": [
+          {
+            "heading": "Who can transfer the land?",
+            "body": "Verify the chain of title, encumbrance certificates and signatory authority across every underlying parcel—especially where multiple landowners were assembled."
+          },
+          {
+            "heading": "Do survey extents and land classification match?",
+            "body": "Compare village survey sketches against physical boundaries on the ground and confirm whether industrial conversion or zoning reclassification is required before construction."
+          }
+        ],
+        "relatedLinks": [
+          { "label": "Land Acquisition & Due Diligence", "to": "/services/land-acquisition" },
+          { "label": "Explore Land Criteria", "to": "/land" }
+        ]
+      },
+      {
+        "slug": "industrial-land-costs",
+        "category": "Commercial Planning",
+        "title": "What belongs in an industrial land budget?",
+        "summary": "Looking beyond base land price to include diligence, conversion, internal roads, utilities, registration and handover milestones.",
+        "asset": "/assets/bhumex/web/industrial-district.webp",
+        "assetAlt": "Aerial illustration of warehouses and industrial buildings beside a highway.",
+        "assetCaption": "Illustrative industrial park setting.",
+        "sections": [
+          {
+            "heading": "List the work between purchase and occupation",
+            "body": "An accurate land budget accounts for survey and legal diligence, stamp duty and registration, land conversion fees, grading, internal road construction and utility connections."
+          },
+          {
+            "heading": "Tie payment milestones to verified deliverables",
+            "body": "Structured transaction coordination links each payment tranche to clear survey, title and documentation checkpoints."
+          }
+        ],
+        "relatedLinks": [
+          { "label": "Negotiation & Transaction Coordination", "to": "/services/transaction-coordination" },
+          { "label": "View all Services", "to": "/services" }
+        ]
+      },
+      {
+        "slug": "project-timeline",
+        "category": "Project Delivery",
+        "title": "Why the stages of an industrial project overlap",
+        "summary": "How acquisition, development planning, marketing, realisation and closure run in parallel across an illustrative 9-month schedule.",
+        "asset": "/assets/bhumex/graphics/project-stages.svg",
+        "assetAlt": "Target months for acquisition 1–2, development 2–5, marketing 3–7, realisation 5–8 and closure 8–9.",
+        "assetCaption": "Illustrative execution schedule. Actual timing depends on approvals, due diligence and market conditions.",
+        "sections": [
+          {
+            "heading": "Acquisition feeds the plan",
+            "body": "Survey and title findings from Months 1–2 directly inform master planning and internal road alignment in Months 2–5, rather than waiting for every step to finish sequentially."
+          },
+          {
+            "heading": "Marketing, realisation and closure align around handover",
+            "body": "Structured buyer outreach, commercial milestones and final settlement overlap across Months 3–9 so projects move smoothly toward occupation, subject to statutory approvals."
+          }
+        ],
+        "relatedLinks": [
+          { "label": "Explore Execution Roadmap", "to": "/services" },
+          { "label": "Project Closure & Settlement", "to": "/services/closure-settlement" }
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "category": "Properties",
+      "q": "Are the five project layouts final surveyed engineering drawings?",
+      "a": "No. The published layouts for Kunnavakkam, Valasaivettikadu, Melnallathur and Mannur are conceptual illustrations. Surveyed boundaries, net usable areas and approvals must be verified against official records."
+    },
+    {
+      "category": "Properties",
+      "q": "Why does Pondur display a regional map instead of a site plan?",
+      "a": "A dedicated plot layout for Pondur is not currently published. The regional map provides Sriperumbudur corridor context; our team arranges verified meeting points and on-ground walk-throughs for site visits."
+    },
+    {
+      "category": "Properties",
+      "q": "Can large sites like Kunnavakkam or Mannur be evaluated in phases?",
+      "a": "Yes. Kunnavakkam is structured conceptually into two 100-acre phases, and Mannur illustrates nine connected plots, allowing occupiers to evaluate staged or full-site requirements."
+    },
+    {
+      "category": "Properties",
+      "q": "How do I schedule a site visit or request official documents?",
+      "a": "Use the enquiry form on any property page or visit the Contact page with your required acreage, preferred location and industrial use case."
+    },
+    {
+      "category": "Services",
+      "q": "Does BhumeX coordinate both land due diligence and master planning?",
+      "a": "Yes. Our five-stage workflow covers land acquisition and due diligence, master planning and infrastructure, project marketing and site visits, transaction coordination and final settlement."
+    },
+    {
+      "category": "Services",
+      "q": "Are the 9-month execution timelines guaranteed?",
+      "a": "No. The Months 1–9 roadmap is an illustrative target schedule. Actual timelines depend on statutory approvals, due diligence findings and market conditions."
+    },
+    {
+      "category": "Services",
+      "q": "Can we engage BhumeX for transaction or settlement coordination alone?",
+      "a": "Yes. Each service stage—from initial survey and diligence through commercial negotiation and final closure—can be scoped to your project requirements."
+    },
+    {
+      "category": "Services",
+      "q": "What should our team prepare before a Services consultation?",
+      "a": "Share your target acreage, operational use case, preferred Tamil Nadu corridor, utility load estimates and desired timeline."
+    },
+    {
+      "category": "Insights",
+      "q": "What is the difference between gross acreage and usable acreage?",
+      "a": "Gross acreage is the total site extent, while usable acreage is the net buildable area remaining after internal roads, setbacks, drainage and common utility corridors."
+    },
+    {
+      "category": "Insights",
+      "q": "How should we use a concept plan before visiting a site?",
+      "a": "Use it to understand proposed road access, approximate zones and surrounding features, then verify exact boundaries, private land exclusions and approach-road widths on site."
+    },
+    {
+      "category": "Insights",
+      "q": "Which records should be reviewed before buying industrial land?",
+      "a": "Compare ownership title and encumbrance records, official survey sketches against physical boundaries, and land-use classification or conversion requirements."
+    },
+    {
+      "category": "Insights",
+      "q": "Do these guides include project pricing or financial projections?",
+      "a": "No. Insights focus strictly on site selection, area planning, logistics, due diligence and execution processes; commercial terms are shared directly upon enquiry."
+    }
+  ]
+}

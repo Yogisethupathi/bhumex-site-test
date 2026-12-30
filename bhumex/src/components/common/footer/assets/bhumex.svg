@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="245 50 784 1107" fill="none">
+<title>BhumeX</title>
+<defs>
+ <linearGradient id="top" x2="1" y2=".7"><stop stop-color="#6c30fc"/><stop offset="1" stop-color="#863bf5"/></linearGradient>
+ <linearGradient id="side" x2=".1" y2="1"><stop stop-color="#6525ff"/><stop offset="1" stop-color="#4410cf"/></linearGradient>
+ <linearGradient id="shine" x2="1" y2=".35"><stop stop-color="#edf0f6"/><stop offset="1" stop-color="#d9dfe9"/></linearGradient>
+ <linearGradient id="lime" x2="1" y2=".6"><stop stop-color="#e4fe53"/><stop offset=".6" stop-color="#adf71b"/><stop offset="1" stop-color="#79df04"/></linearGradient>
+</defs>
+<path fill="url(#shine)" d="M254 273 436 176V1033L254 1146Z"/>
+<path fill="#fcfdff" d="M254 273 436 176V376Z"/>
+<path stroke="#b7c0cf" stroke-width="6" d="M254 273 436 176V1033L254 1146Z"/>
+<path fill="url(#side)" d="M444 173 656 58 1019 251 1019 470 786 601V368Z"/>
+<path fill="url(#top)" d="M656 58 1019 251 786 369 656 295Z"/>
+<path fill="#5919fb" d="M444 173 656 58V295Z"/>
+<path fill="url(#shine)" d="M574 719 786 605 1010 732V866L786 1005V844Z"/>
+<path fill="#fcfdff" d="M786 605 1010 732 786 856Z"/>
+<path stroke="#b7c0cf" stroke-width="6" d="M574 719 786 605 1010 732V866L786 1005V844Z"/>
+<path fill="#eef1f6" stroke="#bcc4d1" stroke-width="6" d="M455 1029H760L575 1144H455Z"/>
+<path fill="#308f03" d="M564 1144 1009 859 1018 868 1018 1144Z"/>
+<path fill="url(#lime)" d="M587 1144 1018 868V1144Z"/>
+</svg>

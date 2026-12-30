@@ -1,0 +1,386 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 68px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(1.25rem, 4vw, 3.25rem);
+  border-radius: 0;
+  background: rgba(16, 18, 22, 0.78);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  transition:
+    height 0.25s ease-out,
+    padding 0.25s ease-out,
+    background-color 0.25s ease-out,
+    box-shadow 0.25s ease-out,
+    backdrop-filter 0.25s ease-out;
+}
+
+.navbar.scrolled {
+  height: 52px;
+  background-color: rgba(12, 14, 18, 0.94);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.34);
+}
+
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+  .navbar {
+    background: rgba(16, 18, 22, 0.66);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+  }
+
+  .navbar.scrolled {
+    background-color: rgba(12, 14, 18, 0.92);
+    backdrop-filter: blur(26px) saturate(145%);
+    -webkit-backdrop-filter: blur(26px) saturate(145%);
+  }
+}
+
+.navbar .dd-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.navbar__logo-img {
+  height: 32px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
+  mix-blend-mode: normal;
+  transition: height 0.25s ease-out;
+}
+
+.navbar.scrolled .navbar__logo-img {
+  height: 25px;
+}
+
+.navbar .dd-nav__logo,
+.navbar .dd-nav__logo.active,
+.navbar .dd-nav__logo:hover {
+  border-bottom: 0;
+  padding: 0;
+}
+
+.navbar .dd-nav__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.navbar .dd-nav__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 4px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.88);
+  outline: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.navbar .dd-nav__trigger:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.navbar .dd-nav__trigger::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 12px;
+  right: 12px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar .dd-nav__trigger:hover,
+.navbar .dd-nav__trigger--hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #FFFFFF;
+}
+
+.navbar .dd-nav__trigger.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent);
+  border-bottom: 0;
+}
+
+.navbar .dd-nav__trigger:hover::after,
+.navbar .dd-nav__trigger--hover::after,
+.navbar .dd-nav__trigger.active::after {
+  transform: scaleX(1);
+}
+
+.navbar .dd-nav__chevron {
+  color: rgba(255, 255, 255, 0.72);
+  opacity: 1;
+  transition: transform 0.22s ease, color 0.2s ease;
+}
+
+.navbar .dd-nav__trigger:hover .dd-nav__chevron,
+.navbar .dd-nav__trigger--hover .dd-nav__chevron {
+  color: #FFFFFF;
+}
+
+.navbar .dd-nav__trigger.active .dd-nav__chevron {
+  color: var(--accent);
+}
+
+/* Dark frosted mega-dropdown matching reference */
+.navbar .dd-nav__popover {
+  padding-top: 12px;
+}
+
+.navbar .dd-nav__panel {
+  background: rgba(18, 20, 24, 0.9);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+.navbar .dd-nav__heading {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.48);
+  margin-bottom: 0.75rem;
+}
+
+.navbar .dd-nav__subitem {
+  border-radius: 4px;
+  padding: 0.45rem 0.55rem;
+  color: #FFFFFF;
+  transition: background-color 0.18s ease;
+}
+
+.navbar .dd-nav__subitem:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.navbar .dd-nav__meta strong {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.navbar .dd-nav__meta small {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.navbar .dd-nav__icon {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.navbar .dd-nav__subitem:hover .dd-nav__icon {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--accent);
+}
+
+/* Rectangular crisp Contact CTA button */
+.navbar .contact-button {
+  background: rgba(255, 255, 255, 0.04);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 4px;
+  padding: 8px 18px;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-left: 0;
+  text-decoration: none;
+  transition:
+    padding 0.25s ease-out,
+    font-size 0.25s ease-out,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.navbar.scrolled .contact-button {
+  padding: 6px 15px;
+  font-size: 13.5px;
+}
+
+.navbar .contact-button:hover,
+.navbar .contact-button.active {
+  background: #FFFFFF;
+  color: #0E1116;
+  border-color: #FFFFFF;
+  border-bottom: 1px solid #FFFFFF;
+}
+
+@media (max-width: 1024px) {
+  .navbar .dd-nav__list {
+    gap: 2px;
+  }
+
+  .navbar .dd-nav__trigger {
+    padding: 6px 9px;
+    font-size: 14px;
+  }
+}
+
+.navbar .dd-nav__mobile-btn,
+.navbar .dd-nav__mobile-menu {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    height: 58px;
+    padding: 0 1rem;
+    box-sizing: border-box;
+  }
+
+  .navbar .dd-nav {
+    gap: 0.5rem;
+  }
+
+  .navbar.scrolled {
+    height: 48px;
+    padding: 0 1rem;
+  }
+
+  .navbar__logo-img {
+    height: 28px;
+  }
+
+  .navbar.scrolled .navbar__logo-img {
+    height: 22px;
+  }
+
+  .navbar .dd-nav__list {
+    display: none;
+  }
+
+  .navbar .contact-button {
+    margin-left: auto;
+    padding: 6px 14px;
+    font-size: 13.5px;
+  }
+
+  .navbar.scrolled .contact-button {
+    padding: 5px 12px;
+    font-size: 13px;
+  }
+
+  .navbar .dd-nav__mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .navbar .dd-nav__mobile-menu {
+    display: block;
+    position: fixed;
+    top: 58px;
+    left: 0;
+    right: 0;
+    background: rgba(14, 16, 20, 0.96);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 1rem 1.25rem 1.35rem;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    max-height: calc(100dvh - 58px);
+    overflow-y: auto;
+  }
+
+  .navbar.scrolled .dd-nav__mobile-menu {
+    top: 48px;
+    max-height: calc(100dvh - 48px);
+  }
+
+  .navbar .dd-nav__mobile-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .navbar .dd-nav__mobile-link {
+    display: block;
+    padding: 0.65rem 0.75rem;
+    border-radius: 4px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+
+  .navbar .dd-nav__mobile-link.active {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--accent);
+  }
+
+  .navbar .dd-nav__mobile-subs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.15rem 0.75rem 0.5rem;
+  }
+
+  .navbar .dd-nav__mobile-sublink {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    padding: 0.3rem 0.6rem;
+    text-decoration: none;
+  }
+}
