@@ -20,7 +20,7 @@ const copy = "Strategic land solutions for industries, warehouses and commercial
  * Place the site header outside this component. The next white section
  * must be its normal-flow sibling. Only this hero is pinned.
  */
-export default function BhumeXHero({ children, tagline = copy, distance = 2.5 }: Props) {
+export default function BhumeXHero({ children, tagline = copy, distance }: Props) {
   const stage = useRef<HTMLElement>(null);
   const art = useRef<SVGSVGElement>(null);
   const caption = useRef<HTMLDivElement>(null);
@@ -96,16 +96,21 @@ export default function BhumeXHero({ children, tagline = copy, distance = 2.5 }:
         }
       );
 
+      const getDistance = () => {
+        if (typeof distance === 'number') return Math.max(0.5, distance);
+        const w = window.innerWidth;
+        return w >= 1024 ? 1.15 : w >= 768 ? 0.95 : 0.8;
+      };
+
       const timeline = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: hero,
           start: "top top",
-          end: () => "+=" + Math.round(hero.clientHeight * Math.max(0.5, distance)),
+          end: () => "+=" + Math.round(hero.clientHeight * getDistance()),
           pin: true,
           pinSpacing: true,
-          // Direct scrubbing keeps the last white frame aligned with native scrolling.
-          scrub: true,
+          scrub: 0.15,
           invalidateOnRefresh: true,
           anticipatePin: 1,
           onRefresh: measure

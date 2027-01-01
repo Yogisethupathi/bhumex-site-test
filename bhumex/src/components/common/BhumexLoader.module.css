@@ -1,0 +1,166 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #071628;
+  color: #ffffff;
+  pointer-events: auto;
+  will-change: opacity;
+}
+
+.stageContained {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  min-height: 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.field {
+  width: min(560px, 92vmin);
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: radial-gradient(
+    circle,
+    rgba(21, 51, 76, 0.56) 0%,
+    rgba(13, 36, 61, 0.24) 44%,
+    rgba(7, 22, 40, 0) 70%
+  );
+}
+
+.rings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.contour {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.58);
+  opacity: 0;
+  transform: scale(0.2);
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.025) 45%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  box-shadow:
+    inset 0 1px 14px rgba(255, 255, 255, 0.16),
+    0 0 18px rgba(255, 255, 255, 0.16);
+  animation: expand 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite both;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+@keyframes expand {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.78;
+  }
+  60% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+.seed {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.lockup {
+  width: min(54%, 300px);
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.mark {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5%;
+}
+
+.symbol {
+  width: 24%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: clip-path, transform, opacity;
+}
+
+.symbol svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.name {
+  width: 71%;
+  aspect-ratio: 280 / 60;
+  margin-bottom: 6%;
+  flex-shrink: 0;
+  background: url("./brand.webp") 72.067% 46.4% / 227.857% auto no-repeat;
+  filter: url("#bhumex-white");
+  will-change: clip-path, opacity;
+}
+
+.tag {
+  position: absolute;
+  top: 70%;
+  left: 29.6%;
+  white-space: nowrap;
+  font: 500 4.18cqw / 1.2 Arial, sans-serif;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.tagChar {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contour {
+    animation: none;
+    opacity: 0.28;
+    transform: scale(0.78);
+  }
+  .contour:nth-child(n + 2) {
+    display: none;
+  }
+}

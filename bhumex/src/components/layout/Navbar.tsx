@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NAVBAR_MENUS } from '../../data/navbarLinks';
 import { paths } from '../../routes/paths';
 import { DropdownNavigation, type DropdownNavItem } from '../ui/dropdown-navigation';
-import bhumexMark from './bhumex-mark.png';
+import bhumexMark from './bhumex-mark.webp';
 import './Navbar.css';
 
 const iconProps = {
@@ -36,7 +36,7 @@ function buildSubMenus(
 ) {
   const data = NAVBAR_MENUS[label];
   if (!data) return undefined;
-  return [
+  const cols = [
     {
       title: data.title,
       items: data.items.map((item) => ({
@@ -46,7 +46,9 @@ function buildSubMenus(
         link: itemLinks?.[item],
       })),
     },
-    {
+  ];
+  if (data.secondaryTitle && data.secondaryItems?.length) {
+    cols.push({
       title: data.secondaryTitle,
       items: data.secondaryItems.map((item) => ({
         label: item,
@@ -54,28 +56,67 @@ function buildSubMenus(
         icon: iconB,
         link: itemLinks?.[item],
       })),
-    },
-  ];
+    });
+  }
+  return cols;
 }
+
+const LAND_SUB_LINKS: Record<string, string> = {
+  'Land Acquisition': paths.landAcquisition,
+  'Joint Ventures': paths.jointVentures,
+  'Zoning & Approvals': paths.zoningApprovals,
+  'Feasibility Studies': paths.feasibilityStudies,
+};
+
+const SERVICES_SUB_LINKS: Record<string, string> = {
+  'Transaction Advisory': paths.transactionAdvisory,
+  'Valuation & Consulting': paths.valuationConsulting,
+  'Project Management': paths.projectManagement,
+  'Asset Management': paths.assetManagement,
+  Commercial: paths.industries,
+  Logistics: paths.industries,
+  'Data Centres': paths.industries,
+  Hospitality: paths.industries,
+};
 
 const PROPERTIES_SUB_LINKS: Record<string, string> = {
   'All Properties': paths.properties,
-  'Industrial & Logistics': paths.properties,
-  Residential: paths.properties,
+  'Grade-A Offices': paths.gradeAOffices,
+  'Industrial Parks': paths.industrialParks,
+  'Retail Spaces': paths.retailSpaces,
+  Office: paths.officeType,
+  'Industrial & Logistics': paths.industrialLogistics,
+  Residential: paths.residentialType,
+  'Mixed-Use': paths.mixedUse,
+};
+
+const INSIGHTS_SUB_LINKS: Record<string, string> = {
+  'Research reports': paths.researchReports,
+  'Thought leadership': paths.thoughtLeadership,
+  'Market updates': paths.marketUpdates,
+  'Case studies': paths.caseStudies,
+  Office: paths.officeType,
+  'Industrial and Logistics': paths.industrialLogistics,
+  Residential: paths.residentialType,
 };
 
 const NAV_ITEMS: DropdownNavItem[] = [
   { id: 1, label: 'Home', link: paths.home },
   { id: 2, label: 'About', link: paths.about },
-  { id: 3, label: 'Land', link: paths.land, subMenus: buildSubMenus('Land', Icons.MapPin, Icons.Compass) },
-  { id: 4, label: 'Services', link: paths.services, subMenus: buildSubMenus('Services', Icons.Briefcase, Icons.Shield) },
+  { id: 3, label: 'Land', link: paths.land, subMenus: buildSubMenus('Land', Icons.MapPin, Icons.Compass, LAND_SUB_LINKS) },
+  {
+    id: 4,
+    label: 'Services',
+    link: paths.services,
+    subMenus: buildSubMenus('Services', Icons.Briefcase, Icons.Shield, SERVICES_SUB_LINKS),
+  },
   {
     id: 5,
     label: 'Properties',
     link: paths.properties,
     subMenus: buildSubMenus('Properties', Icons.Building, Icons.Layers, PROPERTIES_SUB_LINKS),
   },
-  { id: 6, label: 'Insights', link: paths.insights, subMenus: buildSubMenus('Insights', Icons.BarChart, Icons.FileText) },
+  { id: 6, label: 'Insights', link: paths.insights, subMenus: buildSubMenus('Insights', Icons.BarChart, Icons.FileText, INSIGHTS_SUB_LINKS) },
 ];
 
 export default function Navbar() {

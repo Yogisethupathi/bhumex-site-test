@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Inter:wght@400;500;600&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Inter:wght@400;500;600&display=swap');
 
 .mn-page {
   --mn-ink: var(--heading);
@@ -15,7 +15,7 @@
 .mn-page h1,
 .mn-page h2,
 .mn-page h3 {
-  font-family: Newsreader, Georgia, serif;
+  font-family: 'Times New Roman', Times, Georgia, serif;
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.015em;

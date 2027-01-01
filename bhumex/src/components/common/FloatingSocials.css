@@ -1,0 +1,60 @@
+.bx-float-socials {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #d9dfe9;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(8, 30, 50, 0.1);
+}
+
+.bx-float-social {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #081e32;
+  background: transparent;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bx-float-social:hover,
+.bx-float-social:focus-visible {
+  outline: none;
+  background: #6c30fc;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.bx-float-social svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (max-width: 768px) {
+  .bx-float-socials {
+    right: 12px;
+    bottom: 14px;
+    top: auto;
+    transform: none;
+    flex-direction: row;
+    padding: 5px;
+    gap: 4px;
+  }
+
+  .bx-float-social {
+    width: 34px;
+    height: 34px;
+  }
+}

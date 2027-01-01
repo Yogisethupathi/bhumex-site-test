@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import BhumexLoader from '../common/BhumexLoader';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -72,9 +73,9 @@ type VideoWithRVFC = HTMLVideoElement & {
 
 export default function ScrollBasedVideoCom({
   src = `${base}assets/bhumex/videos/bhumex-ecr.mp4`,
-  poster = `${base}assets/bhumex/videos/bhumex-ecr.jpg`,
+  poster = `${base}assets/bhumex/videos/bhumex-ecr.webp`,
   headerOffset,
-  distance = 5,
+  distance,
   className = '',
 }: ScrollBasedVideoComProps) {
   const id = useId();
@@ -86,6 +87,8 @@ export default function ScrollBasedVideoCom({
   const [activeChapter, setActiveChapter] = useState<number>(-1);
   const [renderedChapter, setRenderedChapter] = useState<number>(-1);
   const [videoError, setVideoError] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(false);
   const [navClearance, setNavClearance] = useState<number>(() =>
     typeof headerOffset === 'number' ? Math.max(0, headerOffset) + 32 : 118
   );
@@ -175,6 +178,7 @@ export default function ScrollBasedVideoCom({
 
     let destroyed = false;
     let rvfcHandle = 0;
+    let seekRafId = 0;
 
     const syncCaptionForTime = (mediaTime: number) => {
       const next = getConceptForTime(mediaTime);
@@ -185,13 +189,19 @@ export default function ScrollBasedVideoCom({
     };
 
     const flushSeek = () => {
+      seekRafId = 0;
       if (destroyed || video.error) return;
       if (video.readyState < 1 || video.seeking) return;
 
       const targetTime = latestTargetTimeRef.current;
-      if (Math.abs(video.currentTime - targetTime) > 0.008) {
+      if (Math.abs(video.currentTime - targetTime) > 0.016) {
         video.currentTime = targetTime;
       }
+    };
+
+    const scheduleSeek = () => {
+      if (seekRafId || destroyed) return;
+      seekRafId = requestAnimationFrame(flushSeek);
     };
 
     const scheduleFrameSync = () => {
@@ -206,6 +216,7 @@ export default function ScrollBasedVideoCom({
 
     let refreshTimer = 0;
     const onLoadedMetadata = () => {
+      if (video.readyState >= 1) setVideoReady(true);
       initScrollTrigger();
       ScrollTrigger.refresh();
     };
@@ -233,18 +244,27 @@ export default function ScrollBasedVideoCom({
       setVideoError(false);
 
       if (video.readyState >= 1) {
+        setVideoReady(true);
         video.pause();
         video.muted = true;
       }
 
-      // Create the 500vh pin immediately so downstream ScrollTriggers measure after the full pin-spacer
+      const getScrollScreens = () => {
+        if (typeof distance === 'number') return Math.max(0.7, distance);
+        const vw = window.innerWidth;
+        if (vw >= 1024) return 1.15;
+        if (vw >= 768) return 0.95;
+        return 0.8;
+      };
+
+      // Responsive 80vh-115vh pin so downstream ScrollTriggers measure after the pin-spacer
       stRef.current = ScrollTrigger.create({
         trigger: root,
         start: 'top top',
-        end: () => `+=${Math.round(window.innerHeight * Math.max(1, distance))}`,
+        end: () => `+=${Math.round(window.innerHeight * getScrollScreens())}`,
         pin: stage,
         pinSpacing: true,
-        scrub: true,
+        scrub: 0.15,
         refreshPriority: 1,
         invalidateOnRefresh: true,
         anticipatePin: 1,
@@ -254,7 +274,7 @@ export default function ScrollBasedVideoCom({
           const scrollProgress = Math.max(0, Math.min(1, self.progress));
           const targetTime = scrollProgress * duration;
           latestTargetTimeRef.current = targetTime;
-          flushSeek();
+          scheduleSeek();
           if (typeof video.requestVideoFrameCallback !== 'function') {
             syncCaptionForTime(targetTime);
           }
@@ -264,6 +284,7 @@ export default function ScrollBasedVideoCom({
 
     const ctx = gsap.context(() => {
       video.addEventListener('loadedmetadata', onLoadedMetadata);
+      video.addEventListener('loadeddata', onLoadedMetadata);
       video.addEventListener('seeked', onSeeked);
       video.addEventListener('error', onError);
 
@@ -278,10 +299,12 @@ export default function ScrollBasedVideoCom({
     return () => {
       destroyed = true;
       window.clearTimeout(refreshTimer);
+      if (seekRafId) cancelAnimationFrame(seekRafId);
       if (rvfcHandle && typeof video.cancelVideoFrameCallback === 'function') {
         video.cancelVideoFrameCallback(rvfcHandle);
       }
       video.removeEventListener('loadedmetadata', onLoadedMetadata);
+      video.removeEventListener('loadeddata', onLoadedMetadata);
       video.removeEventListener('seeked', onSeeked);
       video.removeEventListener('error', onError);
       stRef.current?.kill();
@@ -308,6 +331,9 @@ export default function ScrollBasedVideoCom({
     >
       <style>{styles}</style>
       <div className="bx-ecr__stage" ref={stageRef}>
+        {!loaderDone && !videoError && (
+          <BhumexLoader contained active={!videoReady} onExited={() => setLoaderDone(true)} />
+        )}
         <div className="bx-ecr__player" aria-hidden="true">
           {showStaticPoster && (
             <img className="bx-ecr__poster" src={poster} alt="" />

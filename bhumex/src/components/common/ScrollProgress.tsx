@@ -20,20 +20,12 @@ export default function ScrollProgress() {
       bar.style.transform = `scaleX(${clamped})`;
     };
 
-    let refreshRaf = 0;
-    const scheduleRefresh = () => {
-      cancelAnimationFrame(refreshRaf);
-      refreshRaf = requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
-    };
-
-    const ro = new ResizeObserver(scheduleRefresh);
-    ro.observe(document.body);
-
     const lenis = new Lenis({
-      lerp: 0.09,
+      autoRaf: false,
+      lerp: 0.15,
+      wheelMultiplier: 1.2,
       smoothWheel: true,
+      syncTouch: false,
     });
     lenisRef.current = lenis;
 
@@ -49,12 +41,9 @@ export default function ScrollProgress() {
     };
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
-    scheduleRefresh();
     updateBar(0);
 
     return () => {
-      cancelAnimationFrame(refreshRaf);
-      ro.disconnect();
       gsap.ticker.remove(tick);
       lenis.off('scroll', onLenisScroll);
       lenis.destroy();
@@ -73,26 +62,13 @@ export default function ScrollProgress() {
     if (barRef.current) {
       barRef.current.style.transform = 'scaleX(0)';
     }
-  }, [pathname]);
-
-  useEffect(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true, force: true });
-    }
-    if (barRef.current) {
-      barRef.current.style.transform = 'scaleX(0)';
-    }
 
     const rafId = requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
-    const timerId = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 150);
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.clearTimeout(timerId);
     };
   }, [pathname]);
 

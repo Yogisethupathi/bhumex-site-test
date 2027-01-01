@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { BookOpen, ClipboardCheck, MapPin, Workflow } from 'lucide-react';
+import { HeadingIcon } from '../components/common/HeadingIcon';
 
 gsap.registerPlugin(ScrollTrigger);
 import { paths } from '../routes/paths';
@@ -10,7 +12,7 @@ import { useBhumexAnimations } from '../hooks/useBhumexAnimations';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { EditorialCta, HighlightHeading } from '../components/common/PagePrimitives';
 import Experience3DButton from '../components/common/Experience3DButton';
-import BhumeXEnquiry from '../components/home/BhumeXEnquiry';
+import ClosingCta from '../components/common/ClosingCta';
 import './LandPage.css';
 
 const PLOTS: [number, string][] = [
@@ -180,7 +182,7 @@ export default function LandPage() {
     navigate(paths.land3d);
   };
 
-  const mapUrl = `${import.meta.env.BASE_URL}mannur-map.jpg`;
+  const mapUrl = `${import.meta.env.BASE_URL}mannur-map.webp`;
   const { land, properties, insights } = content;
   const relatedInsights = insights.articles.filter((a) =>
     land.relatedInsightSlugs.includes(a.slug)
@@ -218,7 +220,7 @@ export default function LandPage() {
 
             <div className="mn-hero-art">
               <img
-                src={`${import.meta.env.BASE_URL}assets/bhumex/web/bhumex-blueprint-mascot.png`}
+                src={`${import.meta.env.BASE_URL}assets/bhumex/web/bhumex-blueprint-mascot.webp`}
                 alt="BhumeX mascot presenting site blueprint"
               />
             </div>
@@ -303,11 +305,11 @@ export default function LandPage() {
                   <div
                     style={{
                       position: 'absolute',
-                      left: '50%',
-                      top: '50%',
+                      right: '24px',
+                      bottom: '20px',
                       transform: mapHovered
-                        ? 'translate(-50%, -50%) scale(1)'
-                        : 'translate(-50%, calc(-50% + 8px)) scale(0.95)',
+                        ? 'translateY(0) scale(1)'
+                        : 'translateY(8px) scale(0.95)',
                       opacity: mapHovered ? 1 : 0,
                       pointerEvents: mapHovered ? 'auto' : 'none',
                       transition: 'opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)',
@@ -333,7 +335,7 @@ export default function LandPage() {
             <em>Assembling land piece by piece takes time.</em>
             <img
               className="mn-feature-img"
-              src={`${import.meta.env.BASE_URL}mannur-scattered-parcels.jpg`}
+              src={`${import.meta.env.BASE_URL}mannur-scattered-parcels.webp`}
               alt="Aerial view of scattered land parcels separated across owners"
               width={1200}
               height={750}
@@ -352,7 +354,7 @@ export default function LandPage() {
             <em>Plots are linked by 60 ft internal roads.</em>
             <img
               className="mn-feature-img"
-              src={`${import.meta.env.BASE_URL}mannur-connected-layout.jpg`}
+              src={`${import.meta.env.BASE_URL}mannur-connected-layout.webp`}
               alt="Aerial view of one connected industrial plot layout linked by internal roads"
               width={1200}
               height={750}
@@ -372,9 +374,16 @@ export default function LandPage() {
 
         <div className="mn-cta-foot" id="mn-visit">
           <h2>Walk the land before you decide.</h2>
-          <Link className="mn-btn" to={paths.contact}>
+          <a
+            className="mn-btn"
+            href="#mn-enquire"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo('mn-enquire');
+            }}
+          >
             Request a site visit →
-          </Link>
+          </a>
           <p className="mn-note">Illustrative map. Verify boundaries, areas and approvals against official records.</p>
         </div>
 
@@ -404,7 +413,7 @@ export default function LandPage() {
             </div>
             <div>
               <figure className="bx-media bx-media--photo bx-media--cover bx-anim-image">
-                <img src={land.heroAsset} alt={land.heroAlt} width={1600} height={912} loading="lazy" />
+                <img src={land.heroAsset} alt={land.heroAlt} width={1600} height={912} decoding="async" />
               </figure>
               <p className="bx-caption">{land.heroCaption}</p>
             </div>
@@ -423,7 +432,7 @@ export default function LandPage() {
                   <div className="bx-num-row" key={app.number} style={{ padding: '1.15rem 0' }}>
                     <div className="bx-num" style={{ fontSize: '1.5rem' }}>{app.number}</div>
                     <div>
-                      <h3 style={{ fontFamily: 'Newsreader, Georgia, serif', fontSize: '1.2rem', fontWeight: 400, margin: '0 0 0.25rem', color: '#102336' }}>
+                      <h3 style={{ fontFamily: '"Times New Roman", Times, Georgia, serif', fontSize: '1.2rem', fontWeight: 400, margin: '0 0 0.25rem', color: '#102336' }}>
                         {app.title}
                       </h3>
                       <p style={{ margin: 0, fontSize: '0.92rem', color: '#526272' }}>{app.desc}</p>
@@ -480,7 +489,7 @@ export default function LandPage() {
         <section className="bx-section bx-section--border">
           <div className="bx-anim-text-group" style={{ marginBottom: '2rem' }}>
             <span className="bx-eyebrow bx-anim-text">EVALUATION FRAMEWORK</span>
-            <h2 className="bx-h2 bx-anim-text">What makes land suitable for industry?</h2>
+            <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={ClipboardCheck}>What makes land suitable for industry?</HeadingIcon></h2>
           </div>
 
           <div
@@ -490,7 +499,7 @@ export default function LandPage() {
             {land.criteria.map((c) => (
               <div className="bx-stat bx-anim-card" key={c.number} style={{ paddingRight: '1.25rem' }}>
                 <span className="bx-stat-num" style={{ fontSize: '1.75rem' }}>{c.number}</span>
-                <h3 style={{ fontFamily: 'Newsreader, Georgia, serif', fontSize: '1.2rem', fontWeight: 400, margin: '0.35rem 0 0.45rem', color: '#102336' }}>
+                <h3 style={{ fontFamily: '"Times New Roman", Times, Georgia, serif', fontSize: '1.2rem', fontWeight: 400, margin: '0.35rem 0 0.45rem', color: '#102336' }}>
                   {c.title}
                 </h3>
                 <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.55, color: '#526272' }}>{c.desc}</p>
@@ -518,7 +527,7 @@ export default function LandPage() {
 
             <div className="bx-anim-text-group">
               <span className="bx-eyebrow bx-anim-text">TAMIL NADU PORTFOLIO</span>
-              <h2 className="bx-h2 bx-anim-text">Explore our industrial land locations</h2>
+              <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={MapPin}>Explore our industrial land locations</HeadingIcon></h2>
               <div className="bx-num-list bx-locations-list" style={{ marginTop: '2rem', gap: '2.25rem' }}>
                 {properties.items.map((loc) => (
                   <div
@@ -527,7 +536,7 @@ export default function LandPage() {
                     style={{ gridTemplateColumns: '1fr auto', padding: '1.65rem 1.75rem', alignItems: 'center' }}
                   >
                     <div>
-                      <strong style={{ display: 'block', fontFamily: 'Newsreader, Georgia, serif', fontSize: '1.45rem', fontWeight: 400, color: '#102336', marginBottom: '0.25rem' }}>
+                      <strong style={{ display: 'block', fontFamily: '"Times New Roman", Times, Georgia, serif', fontSize: '1.45rem', fontWeight: 400, color: '#102336', marginBottom: '0.25rem' }}>
                         {loc.name}
                       </strong>
                       <span style={{ fontSize: '0.95rem', color: '#526272' }}>
@@ -548,7 +557,7 @@ export default function LandPage() {
         <section className="bx-section bx-section--border">
           <div className="bx-anim-text-group" style={{ marginBottom: '2rem' }}>
             <span className="bx-eyebrow bx-anim-text">ACQUISITION WORKFLOW</span>
-            <h2 className="bx-h2 bx-anim-text">Land acquisition process</h2>
+            <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={Workflow}>Land acquisition process</HeadingIcon></h2>
           </div>
 
           <div
@@ -558,7 +567,7 @@ export default function LandPage() {
             {land.process.map((step, i) => (
               <div className="bx-stat bx-anim-card" key={step}>
                 <span className="bx-eyebrow" style={{ marginBottom: '0.45rem' }}>STEP 0{i + 1}</span>
-                <span style={{ display: 'block', fontFamily: 'Newsreader, Georgia, serif', fontSize: '1.18rem', color: '#102336', lineHeight: 1.25 }}>
+                <span style={{ display: 'block', fontFamily: '"Times New Roman", Times, Georgia, serif', fontSize: '1.18rem', color: '#102336', lineHeight: 1.25 }}>
                   {step}
                 </span>
               </div>
@@ -569,7 +578,7 @@ export default function LandPage() {
         <section className="bx-section bx-section--border">
           <div className="bx-anim-text-group" style={{ marginBottom: '2rem' }}>
             <span className="bx-eyebrow bx-anim-text">FURTHER READING</span>
-            <h2 className="bx-h2 bx-anim-text">Related insights</h2>
+            <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={BookOpen}>Related insights</HeadingIcon></h2>
           </div>
           <div className="bx-grid-3 bx-anim-card-group">
             {relatedInsights.map((art) => (
@@ -587,13 +596,10 @@ export default function LandPage() {
           </div>
         </section>
 
-        <section className="bx-section bx-section--border" style={{ paddingBottom: '1rem' }}>
-          <div className="bx-anim-text-group">
-            <span className="bx-eyebrow bx-anim-text">ENQUIRE</span>
-            <h2 className="bx-h2 bx-anim-text">Tell us your land requirement</h2>
-          </div>
-        </section>
-        <BhumeXEnquiry />
+        <ClosingCta
+          eyebrow="SITE VISIT"
+          headline="Tell us your land requirement at Mannur or across Tamil Nadu."
+        />
       </div>
     </>
   );

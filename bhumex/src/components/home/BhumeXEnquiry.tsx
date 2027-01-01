@@ -263,7 +263,7 @@ export default function BhumeXEnquiry({
             <WarehouseSketch />
             <img
               className="bxe-mascot"
-              src={`${import.meta.env.BASE_URL}assets/bhumex/web/bhumex-call-mascot.png`}
+              src={`${import.meta.env.BASE_URL}assets/bhumex/web/bhumex-call-mascot.webp`}
               alt=""
               aria-hidden="true"
             />

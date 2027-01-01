@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { BookOpen, Sparkles } from 'lucide-react';
+import { HeadingIcon } from '../components/common/HeadingIcon';
 import { corridors } from '../data/corridors';
 import content from '../data/bhumexContent.json';
 import { useBhumexAnimations } from '../hooks/useBhumexAnimations';
@@ -27,7 +29,7 @@ const GSDP_ROWS = [
   ['10', 'Madhya Pradesh', '13,871', '15,221', '16,945', '18,483', '9.73%'],
 ];
 
-const ZONE_IMAGES = ['zone-1.webp', 'zone-2.webp', 'zone-3.webp', 'zone-4.jpg'];
+const ZONE_IMAGES = ['zone-1.webp', 'zone-2.webp', 'zone-3.webp', 'zone-4.webp'];
 
 export default function InsightsPage() {
   usePageMeta({
@@ -338,7 +340,7 @@ export default function InsightsPage() {
             </div>
             <div className="bx-anim-text-group">
               <span className="bx-eyebrow bx-anim-text">FEATURED GUIDE</span>
-              <h2 className="bx-h2 bx-anim-text">{featured.title}</h2>
+              <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={Sparkles}>{featured.title}</HeadingIcon></h2>
               <p className="bx-lead bx-anim-text" style={{ marginBottom: '1.75rem' }}>
                 {featured.summary}
               </p>
@@ -352,7 +354,7 @@ export default function InsightsPage() {
         <section className="bx-section bx-section--border">
           <div className="bx-anim-text-group">
             <span className="bx-eyebrow bx-anim-text">ALL GUIDES</span>
-            <h2 className="bx-h2 bx-anim-text">Explore all nine guides</h2>
+            <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={BookOpen}>Explore all nine guides</HeadingIcon></h2>
           </div>
 
           <div className="bx-filters" role="tablist" aria-label="Filter insights by category">

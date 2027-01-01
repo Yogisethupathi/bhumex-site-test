@@ -15,7 +15,7 @@ const EXPLORE_ITEMS = [
     tag: 'INDUSTRIAL EXPANSION',
     title: 'BhumeX accelerates Tamil Nadu’s industrial land corridors',
     desc: 'From Mannur and Thiruvallur to Cuddalore and Vikkravandi, we deliver title-cleared, zoning-approved land in 14 weeks.',
-    image: 'explore-1.jpg',
+    image: 'explore-1.webp',
     to: paths.insights,
   },
   {
@@ -132,10 +132,15 @@ export default function AboutSection() {
             <h2>
               BhumeX: Solving <span>expansion</span>, not just selling land
             </h2>
-            <p>
-              Industrial Land Sourcing · JV Partnerships · Compliance &amp; Due Diligence · Infrastructure Development.
+            <p style={{ marginBottom: '14px' }}>
               The real business is not selling land—it is solving expansion.
             </p>
+            <ul className="jll-bullets">
+              <li>Industrial Land Sourcing</li>
+              <li>JV Partnerships &amp; Structuring</li>
+              <li>Compliance &amp; Due Diligence</li>
+              <li>Infrastructure Development</li>
+            </ul>
             <Link to={paths.about} style={{ display: 'inline-block' }}>
               <LearnMoreButton className="uiverse-anim-btn" label="Discover our platform" />
             </Link>
@@ -148,10 +153,15 @@ export default function AboutSection() {
             <h2>
               Right parcel, zero risk, <span><span data-target="14">14</span>-week</span> delivery
             </h2>
-            <p>
-              What land? Right parcel for the right use case. What risk? Title, zoning, and litigation—all cleared.
-              What speed? 14 weeks from brief to possession. What cost? Market-benchmarked, zero overpayment.
+            <p style={{ marginBottom: '14px' }}>
+              End-to-end land execution engineered for certainty, compliance, and speed.
             </p>
+            <ul className="jll-bullets">
+              <li>What land? Right parcel for the right use case</li>
+              <li>What risk? Title, zoning, and litigation—all cleared</li>
+              <li>What speed? 14 weeks from brief to possession</li>
+              <li>What cost? Market-benchmarked, zero overpayment</li>
+            </ul>
             <Link to={paths.properties} style={{ display: 'inline-block' }}>
               <LearnMoreButton className="uiverse-anim-btn" label="Explore available sites" />
             </Link>
@@ -170,11 +180,15 @@ export default function AboutSection() {
             <h2>
               ₹<span data-target="18">18</span> Lakh Crore in <span>industrial land</span> by <span data-target="2030">2030</span>
             </h2>
-            <p>
-              India is entering its largest expansion cycle since liberalization. Unlike traditional brokers with no
-              diligence or accountability, BhumeX identifies, validates, structures, and delivers compliant industrial
-              land at scale.
+            <p style={{ marginBottom: '14px' }}>
+              India is entering its largest industrial expansion cycle since liberalization.
             </p>
+            <ul className="jll-bullets">
+              <li>Identifies high-growth corridors and strategic parcels</li>
+              <li>Validates title, zoning, and statutory compliance</li>
+              <li>Structures transparent, institutional land transactions</li>
+              <li>Delivers accountable, expansion-ready land at scale</li>
+            </ul>
             <Link to={paths.insights} style={{ display: 'inline-block' }}>
               <LearnMoreButton className="uiverse-anim-btn" label="Explore market insights" />
             </Link>

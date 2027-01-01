@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import ScrollProgress from '../components/common/ScrollProgress';
 import FloatingSocials from '../components/common/FloatingSocials';
-import BhumexFooter from '../components/common/footer/BhumexFooter';
 import { paths } from '../routes/paths';
+
+const BhumexFooter = lazy(() => import('../components/common/footer/BhumexFooter'));
 
 export default function MainLayout() {
   const { pathname } = useLocation();
@@ -19,7 +20,7 @@ export default function MainLayout() {
 
   if (is3DViewer) {
     return (
-      <main style={{ minHeight: '100dvh' }}>
+      <main className="min-h-dvh">
         <Outlet />
       </main>
     );
@@ -34,7 +35,9 @@ export default function MainLayout() {
         <div className="topbar" aria-hidden="true" />
       )}
       <main><Outlet /></main>
-      <BhumexFooter />
+      <Suspense fallback={null}>
+        <BhumexFooter />
+      </Suspense>
     </>
   );
 }

@@ -10,9 +10,13 @@ gsap.registerPlugin(ScrollTrigger);
  * Final values are rendered initially in the DOM so content remains visible if JS fails.
  */
 export function registerCountUp(root: HTMLElement) {
-  const elements = root.querySelectorAll<HTMLElement>('[data-target]');
+  const elements = Array.from(root.querySelectorAll<HTMLElement>('[data-target]'));
+  if (!elements.length) return;
 
-  elements.forEach((el) => {
+  // Batch all layout reads before any DOM writes to avoid forced reflows.
+  const widths = elements.map((el) => el.getBoundingClientRect().width);
+
+  elements.forEach((el, index) => {
     const raw = el.getAttribute('data-target') || '';
     const target = parseInt(raw, 10);
     if (Number.isNaN(target)) return;
@@ -26,8 +30,7 @@ export function registerCountUp(root: HTMLElement) {
       return String(n);
     };
 
-    // Reserve the final rendered width so digits never shake during counting
-    const finalWidth = el.getBoundingClientRect().width;
+    const finalWidth = widths[index];
     if (finalWidth > 0) {
       el.style.minWidth = `${Math.ceil(finalWidth)}px`;
     }

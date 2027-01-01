@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { MapPin, Workflow } from 'lucide-react';
+import { HeadingIcon } from '../components/common/HeadingIcon';
 import content from '../data/bhumexContent.json';
 import { useBhumexAnimations } from '../hooks/useBhumexAnimations';
 import { useCountUp } from '../hooks/useCountUp';
@@ -338,7 +340,24 @@ export default function AboutPage() {
         });
       });
 
-      // 11. BOTTOM WAVE
+      // 11. PRESENCE MAP POP-UP
+      root.querySelectorAll('.ab-presence-map').forEach((mapEl) => {
+        gsap.from(mapEl, {
+          scale: 0.72,
+          y: 36,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'back.out(1.6)',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: mapEl,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      });
+
+      // 12. BOTTOM WAVE
       root.querySelectorAll('.ab-wave').forEach((wave) => {
         gsap.from(wave, {
           opacity: 0,
@@ -363,7 +382,7 @@ export default function AboutPage() {
       <section className="ab-hero">
         <img
           className="ab-hero-img"
-          src={`${base}about-hero.jpg`}
+          src={`${base}about-hero.webp`}
           alt="Modern industrial facility"
         />
         <div className="ab-hero-content">
@@ -410,7 +429,7 @@ export default function AboutPage() {
             <span className="ab-compare-tag">+ Traditional Model</span>
             <div className="ab-compare-media">
               <img
-                src={`${base}model-traditional.jpg`}
+                src={`${base}model-traditional.webp`}
                 alt="Traditional speculative industrial land development"
               />
             </div>
@@ -424,7 +443,7 @@ export default function AboutPage() {
             <span className="ab-compare-tag">+ BhumeX Model</span>
             <div className="ab-compare-media">
               <img
-                src={`${base}model-bhumex.jpg`}
+                src={`${base}model-bhumex.webp`}
                 alt="BhumeX intelligence-led enterprise land alignment"
               />
             </div>
@@ -461,7 +480,7 @@ export default function AboutPage() {
         <section className="ab-sectors-split">
           <div className="ab-aerial-wrap">
             <img
-              src={`${base}about-aerial.jpg`}
+              src={`${base}about-aerial.webp`}
               alt="Aerial view of industrial park and rail logistics corridor"
             />
           </div>
@@ -483,7 +502,7 @@ export default function AboutPage() {
           <article className="ab-stat-card">
             <img
               className="ab-stat-photo"
-              src={`${base}about-tower.jpg`}
+              src={`${base}about-tower.webp`}
               alt="Modern commercial glass tower"
             />
             <div className="ab-stat-body">
@@ -503,7 +522,7 @@ export default function AboutPage() {
           <article className="ab-stat-card">
             <img
               className="ab-stat-photo"
-              src={`${base}about-port.jpg`}
+              src={`${base}about-port.webp`}
               alt="Container port terminal cranes and freight logistics"
             />
             <div className="ab-stat-body">
@@ -547,7 +566,7 @@ export default function AboutPage() {
           <div className="bx-split" style={{ alignItems: 'center' }}>
             <div className="bx-anim-text-group">
               <span className="bx-eyebrow bx-anim-text">OUR APPROACH</span>
-              <h2 className="bx-h2 bx-anim-text">Five coordinated stages</h2>
+              <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={Workflow}>Five coordinated stages</HeadingIcon></h2>
               <ul className="bx-bullets bx-anim-text">
                 {about.approachPoints.map((pt) => (
                   <li key={pt}>{pt}</li>
@@ -579,7 +598,7 @@ export default function AboutPage() {
           <div className="bx-split" style={{ alignItems: 'center' }}>
             <div>
               <figure
-                className="bx-media bx-media--contain bx-anim-image"
+                className="bx-media bx-media--contain ab-presence-map"
                 style={{
                   maxWidth: '400px',
                   margin: '0 auto',
@@ -603,7 +622,7 @@ export default function AboutPage() {
 
             <div className="bx-anim-text-group">
               <span className="bx-eyebrow bx-anim-text">OUR PRESENCE</span>
-              <h2 className="bx-h2 bx-anim-text">Five strategic sites across Tamil Nadu</h2>
+              <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={MapPin}>Five strategic sites across Tamil Nadu</HeadingIcon></h2>
               <p className="bx-lead bx-anim-text" style={{ marginBottom: '1.25rem' }}>
                 Our portfolio spans Kunnavakkam, Pondur, Valasaivettikadu, Melnallathur and Mannur. Each project presents a different combination of land area, access and scope for expansion.
               </p>

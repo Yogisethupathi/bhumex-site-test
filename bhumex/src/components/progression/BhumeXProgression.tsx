@@ -8,6 +8,7 @@ import { woodland, developed, type Layers, type Camera } from './scene';
 import { SiteMap, type MapView } from './MapDrawing';
 import { savePNG } from './exportImage';
 import Icon, { type IconName } from './Icon';
+import BhumexLoader from '../common/BhumexLoader';
 import './app.css';
 
 const layerList: [keyof Layers, string, IconName][] = [
@@ -66,6 +67,8 @@ export default function BhumeXProgression({
   const [error, setError] = useState('');
   const [fs, setFS] = useState(false);
   const [retry, setRetry] = useState(0);
+  const [modelReady, setModelReady] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(false);
 
   const site = sites[index];
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -89,8 +92,8 @@ export default function BhumeXProgression({
     const el = canvas.current;
     if (!el) return;
     const { id: active, layers: config } = last.current;
-    const w = el.clientWidth;
-    const h = el.clientHeight;
+    const w = f.width;
+    const h = f.height;
     const plot = site.plots.find((p) => p.id === active);
     const prev = frame.current;
     frame.current = f;
@@ -178,6 +181,7 @@ export default function BhumeXProgression({
       engine.current = e;
       e.setParts(d.parts, d.update);
       e.focus(viewFor(api, camera, id));
+      setModelReady(true);
       return () => {
         e.destroy();
         engine.current = undefined;
@@ -340,6 +344,7 @@ export default function BhumeXProgression({
     >
       <div className="grid" />
       <div className="contours" />
+      {!loaderDone && <BhumexLoader contained active={!modelReady} onExited={() => setLoaderDone(true)} />}
       {model ? (
         <div className="model-space">
           <canvas

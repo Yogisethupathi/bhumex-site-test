@@ -1,5 +1,7 @@
 import { useRef } from 'react';
+import { Factory } from 'lucide-react';
 import OfferingCard from '../components/common/OfferingCard';
+import { HeadingIcon } from '../components/common/HeadingIcon';
 import { sectors } from '../data/industries';
 import { paths } from '../routes/paths';
 import { useStaggerReveal } from '../hooks/useStaggerReveal';
@@ -16,7 +18,7 @@ export default function IndustriesPage() {
 
   return (
     <section className="plain">
-      <h2>Industries we support</h2>
+      <h2><HeadingIcon icon={Factory}>Industries we support</HeadingIcon></h2>
       <div
         ref={gridRef}
         className={`three stagger-grid${revealed ? ' is-revealed' : ''}`}

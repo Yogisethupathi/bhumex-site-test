@@ -162,8 +162,15 @@
   padding-top: 12px;
 }
 
+.navbar .dd-nav__trigger:focus-visible,
+.navbar .dd-nav__subitem:focus-visible,
+.navbar .contact-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .navbar .dd-nav__panel {
-  background: rgba(18, 20, 24, 0.9);
+  background: rgba(13, 16, 21, 0.97);
   backdrop-filter: blur(28px) saturate(140%);
   -webkit-backdrop-filter: blur(28px) saturate(140%);
   color: #FFFFFF;
@@ -171,6 +178,18 @@
   border-radius: 6px;
   padding: 1.25rem 1.4rem;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+  animation: ddPanelIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ddPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .navbar .dd-nav__heading {

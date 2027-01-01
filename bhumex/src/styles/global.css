@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
     font-family: 'Newsreader';
     src: url('../components/common/footer/assets/Newsreader-Regular-Variable.woff2') format('woff2');
     font-weight: 200 800;
@@ -82,7 +82,7 @@ h1,
 h2,
 h3,
 h4 {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: 'Times New Roman', Times, Georgia, serif;
     color: var(--heading)
 }
 
@@ -1761,7 +1761,7 @@ main {
 }
 
 .jll-copy h2 {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: 'Times New Roman', Times, Georgia, serif;
     font-weight: 400;
     font-size: clamp(2rem, 3.4vw, 2.85rem);
     line-height: 1.12;
@@ -1782,6 +1782,37 @@ main {
     line-height: 1.65;
     margin-bottom: 24px;
     max-width: 32rem
+}
+
+.jll-bullets {
+    list-style: none;
+    margin: 0 0 26px;
+    padding: 0;
+    max-width: 32rem;
+}
+
+.jll-bullets li {
+    position: relative;
+    padding: 11px 0 11px 22px;
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    font-size: .94rem;
+    line-height: 1.5;
+    color: var(--body);
+    border-bottom: 1px solid #e6e8ec;
+}
+
+.jll-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 2px solid #78be20;
+    background: #eef8dc;
+    box-sizing: border-box;
 }
 
 .jll-btn {
@@ -1843,7 +1874,7 @@ main {
     display: inline-flex;
     align-items: center;
     gap: 18px;
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: 'Times New Roman', Times, Georgia, serif;
     font-weight: 400;
     font-size: clamp(1.85rem, 3vw, 2.5rem);
     letter-spacing: -.015em;
@@ -1916,7 +1947,7 @@ main {
 }
 
 .explore-card h4 {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: 'Times New Roman', Times, Georgia, serif;
     font-weight: 400;
     font-size: clamp(1.5rem, 2.5vw, 2.05rem);
     line-height: 1.16;
@@ -2372,7 +2403,7 @@ article.dwell-card:hover {
 }
 
 .hero-center h1 {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: 'Times New Roman', Times, Georgia, serif;
     font-weight: 700;
     font-size: clamp(3.25rem, 15vw, 14.5rem);
     line-height: 0.92;

@@ -27,7 +27,7 @@ export const siteDetails: Record<string, SiteDetail> = {
     advantageTitle: 'STRATEGIC LOCATION ADVANTAGE',
     advantageDesc:
       'Positioned directly opposite Caterpillar India Pvt. Ltd. in a high-growth industrial belt. On-road frontage ensures superior accessibility, brand visibility and development potential.',
-    advantageImage: '/photo_2026-12-24_14-45-35 (2).jpg',
+    advantageImage: '/photo_2026-12-24_14-45-35 (2).webp',
     highlights: [
       ['01', 'Industrial Neighbourhood Advantage', 'Presence of Caterpillar in the immediate vicinity strengthens industrial credibility. Suitable for manufacturing, warehousing, vendor parks and allied developments.'],
       ['02', 'On-Road Property', 'Direct road access makes the parcel highly suitable for logistics movement, industrial operations, employee access and infrastructure planning.'],
@@ -35,10 +35,10 @@ export const siteDetails: Record<string, SiteDetail> = {
       ['04', 'Strategic Corporate Fit', 'Visibility, accessibility, expansion flexibility and proximity to an established industrial ecosystem make this ideal for corporate land acquisition.'],
     ],
     highlightImages: [
-      '/photo_2026-12-24_14-45-35 (2).jpg',
-      '/photo_2026-12-24_14-45-35.jpg',
-      '/melnallathur.jpg',
-      '/photo_2026-12-24_14-45-36 (2).jpg',
+      '/photo_2026-12-24_14-45-35 (2).webp',
+      '/photo_2026-12-24_14-45-35.webp',
+      '/melnallathur.webp',
+      '/photo_2026-12-24_14-45-36 (2).webp',
     ],
     possibilities: [
       ['Industrial Campus', 'Manufacturing unit, assembly plant, engineering facility or factory expansion.'],
@@ -66,7 +66,7 @@ export const siteDetails: Record<string, SiteDetail> = {
     advantageTitle: 'STRATEGIC LOCATION ADVANTAGE',
     advantageDesc:
       'Adjoining Ecobox and just 3km from Hyundai Glovis, this 105-acre on-road parcel sits in an active industrial and logistics corridor with 40 ft road frontage.',
-    advantageImage: '/photo_2026-12-24_14-45-36 (2).jpg',
+    advantageImage: '/photo_2026-12-24_14-45-36 (2).webp',
     highlights: [
       ['01', 'Strategic Industrial Proximity', 'Adjoining Ecobox and just 3km from Hyundai Glovis, the parcel benefits from an established industrial corridor with proven demand for warehousing and logistics infrastructure.'],
       ['02', '40 ft Road Frontage', 'Direct 40 ft road access ensures seamless connectivity for heavy vehicle movement, logistics operations and workforce commute - critical for industrial-grade developments.'],
@@ -74,10 +74,10 @@ export const siteDetails: Record<string, SiteDetail> = {
       ['04', 'Flexible Pricing Structure', 'Priced at Rs.2.75 Cr per acre for partial acquisition or Rs.2.50 Cr per acre for full purchase - offering flexibility for phased or outright investment strategies.'],
     ],
     highlightImages: [
-      '/photo_2026-12-24_14-45-36 (2).jpg',
-      '/photo_2026-12-24_14-45-35.jpg',
-      '/valasai.jpg',
-      '/photo_2026-12-24_14-45-35 (2).jpg',
+      '/photo_2026-12-24_14-45-36 (2).webp',
+      '/photo_2026-12-24_14-45-35.webp',
+      '/valasai.webp',
+      '/photo_2026-12-24_14-45-35 (2).webp',
     ],
     possibilities: [
       ['Logistics & Automotive Hub', 'Distribution and assembly operations leveraging proximity to Ecobox and Hyundai Glovis.'],

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { HelpCircle } from 'lucide-react';
+import { HeadingIcon } from './HeadingIcon';
 import './EditorialStyles.css';
 
 export function HighlightHeading({
@@ -84,7 +86,7 @@ export function FaqSection({
     <section className="bx-section bx-section--border">
       <div className="bx-anim-text-group">
         <span className="bx-eyebrow bx-anim-text">FAQS</span>
-        <h2 className="bx-h2 bx-anim-text">{title}</h2>
+        <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={HelpCircle}>{title}</HeadingIcon></h2>
       </div>
       <div className="bx-faq-list">
         {items.map((item, i) => {

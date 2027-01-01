@@ -1,8 +1,8 @@
 export interface NavbarMenuData {
   title: string;
   items: string[];
-  secondaryTitle: string;
-  secondaryItems: string[];
+  secondaryTitle?: string;
+  secondaryItems?: string[];
   featured: { tag: string; title: string; desc: string };
   ctaLabel: string;
   ctaSub: string;
@@ -38,8 +38,6 @@ export const NAVBAR_MENUS: Record<string, NavbarMenuData> = {
   Land: {
     title: 'Land Services',
     items: ['Land Acquisition', 'Joint Ventures', 'Zoning & Approvals', 'Feasibility Studies'],
-    secondaryTitle: 'Land use',
-    secondaryItems: ['Industrial Land', 'Residential Plots', 'Township Parcels'],
     featured: {
       tag: 'Land Advisory',
       title: 'Unlock High-Potential Land Parcels',

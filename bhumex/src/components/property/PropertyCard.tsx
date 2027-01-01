@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Property } from '../../types/property';
 import { image } from '../../utils/image';
 import LearnMoreButton from '../common/LearnMoreButton';
 
-export default function PropertyCard({ property: p, index }: { property: Property; index?: number }) {
+const PropertyCard = memo(function PropertyCard({ property: p, index }: { property: Property; index?: number }) {
   const navigate = useNavigate();
   const [imgFailed, setImgFailed] = useState(false);
   const num = index !== undefined ? String(index + 1).padStart(2, '0') : null;
@@ -14,7 +14,7 @@ export default function PropertyCard({ property: p, index }: { property: Propert
       <div className="dwell-card__top">
         <div className="dwell-card__thumb">
           {p.image && !imgFailed
-            ? <img src={image(p.image)} alt={`Conceptual aerial view of ${p.name}`} loading="lazy" onError={() => setImgFailed(true)} />
+            ? <img src={image(p.image)} alt={`Conceptual aerial view of ${p.name}`} width={400} height={300} loading="lazy" decoding="async" onError={() => setImgFailed(true)} />
             : <div className="dwell-card__noimg">{p.acres}</div>}
         </div>
         {num && <span className="dwell-card__num">{num}</span>}
@@ -34,4 +34,6 @@ export default function PropertyCard({ property: p, index }: { property: Propert
       </div>
     </article>
   );
-}
+});
+
+export default PropertyCard;

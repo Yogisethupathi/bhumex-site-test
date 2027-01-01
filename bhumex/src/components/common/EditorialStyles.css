@@ -6,9 +6,9 @@
 }
 
 .bx-section {
-  max-width: 1240px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: clamp(3.25rem, 5.5vw, 5rem) clamp(1.25rem, 5vw, 3.5rem);
+  padding: clamp(3rem, 6.5vw, 6.5rem) clamp(1.25rem, 5vw, 3.5rem);
 }
 
 .bx-section--border {
@@ -23,42 +23,42 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--primary-hover, #4410CF);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .bx-eyebrow::before {
   content: "";
   display: inline-block;
-  width: 28px;
-  height: 1px;
-  background: var(--primary, #6C30FC);
+  width: 24px;
+  height: 2px;
+  background: #78be20;
   flex-shrink: 0;
 }
 
 .bx-h1 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Times New Roman', Times, Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.95rem, 3.4vw, 2.85rem);
-  line-height: 1.1;
+  font-size: clamp(2.15rem, 4vw, 3.5rem);
+  line-height: 1.08;
   letter-spacing: -0.022em;
   color: var(--navy, #081E32);
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   max-width: 20ch;
 }
 
 .bx-h2 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Times New Roman', Times, Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-size: clamp(1.65rem, 2.8vw, 2.5rem);
   line-height: 1.14;
   letter-spacing: -0.018em;
   color: var(--navy, #081E32);
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 }
 
 .bx-h1 em,
@@ -68,10 +68,10 @@
 }
 
 .bx-lead {
-  font-size: clamp(0.94rem, 1.05vw, 1.02rem);
-  line-height: 1.65;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.7;
   color: var(--body, #526576);
-  max-width: 60ch;
+  max-width: 68ch;
   margin: 0;
 }
 
@@ -85,6 +85,7 @@
 }
 
 .bx-stat {
+  min-width: 0;
   padding: 1.75rem 1.5rem 1.75rem 0;
 }
 
@@ -95,13 +96,15 @@
 
 .bx-stat-num {
   display: block;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Times New Roman', Times, Georgia, serif;
   font-weight: 400;
   font-size: clamp(2.1rem, 3.4vw, 3rem);
-  line-height: 1;
+  line-height: 1.15;
   color: #7137e6;
   margin-bottom: 0.45rem;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .bx-stat-label {
@@ -115,6 +118,9 @@
 @media (max-width: 640px) {
   .bx-stats {
     grid-template-columns: 1fr;
+  }
+  .bx-stat {
+    padding: 1.25rem 0;
   }
   .bx-stat + .bx-stat {
     border-left: 0;
@@ -159,6 +165,12 @@
   color: #7137e6;
   display: inline-block;
   transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bx-cta:focus-visible {
+  outline: 2px solid #7137e6;
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 .bx-cta:hover {
@@ -270,13 +282,21 @@
   border-top: 1px solid #e4e7ec;
   box-shadow: none;
   padding: 1.5rem 0 0;
-  transform: none;
+  transition: border-color 250ms ease, transform 250ms ease;
+}
+
+.bx-card .bx-media img {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bx-card:hover {
-  transform: none;
+  transform: translateY(-2px);
   box-shadow: none;
-  border-color: #e4e7ec;
+  border-top-color: #7137e6;
+}
+
+.bx-card:hover .bx-media img {
+  transform: scale(1.035);
 }
 
 .bx-card-meta {
@@ -293,12 +313,15 @@
 }
 
 .bx-card h3 {
-  font-family: 'Newsreader', Georgia, serif;
+  display: inline-block;
+  font-family: 'Times New Roman', Times, Georgia, serif;
   font-weight: 400;
   font-size: clamp(1.18rem, 1.7vw, 1.45rem);
   line-height: 1.2;
   color: #102336;
-  margin: 0 0 0.5rem;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #78be20;
+  margin: 0 0 0.7rem;
 }
 
 .bx-card p {
@@ -362,28 +385,29 @@
   display: grid;
   grid-template-columns: 88px 1fr;
   gap: 2rem;
-  padding: 2.5rem 2.25rem;
+  padding: 2rem;
   background: var(--background, #ffffff);
-  border: 1px solid var(--border, #D9DFE9);
-  box-shadow: 0 4px 20px rgba(8, 30, 50, 0.04);
+  border: 1px solid rgba(8, 30, 50, 0.09);
+  box-shadow: none;
   align-items: start;
-  transition: box-shadow 250ms ease, border-color 250ms ease;
+  transition: border-color 220ms ease, background-color 220ms ease;
 }
 
 .bx-num-row:last-child {
-  border-bottom: 1px solid var(--border, #D9DFE9);
+  border-bottom: 1px solid rgba(8, 30, 50, 0.09);
 }
 
 .bx-num-row:hover {
   transform: none;
-  box-shadow: 0 12px 30px rgba(8, 30, 50, 0.08);
-  border-color: rgba(108, 48, 252, 0.28);
+  box-shadow: none;
+  border-color: rgba(108, 48, 252, 0.35);
+  background: #fafbfe;
 }
 
 .bx-num-row .bx-h2 {
-  display: inline-block;
-  border-bottom: 1.5px solid rgba(108, 48, 252, 0.35);
-  padding-bottom: 8px;
+  display: block;
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .bx-num-row .bx-media {
@@ -392,7 +416,7 @@
 }
 
 .bx-num {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Times New Roman', Times, Georgia, serif;
   font-size: clamp(2rem, 3vw, 2.75rem);
   line-height: 1;
   color: #7137e6;
@@ -626,7 +650,7 @@
   transform: none;
   text-align: left;
   cursor: pointer;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Times New Roman', Times, Georgia, serif;
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   color: #102336;
   transition: color 250ms ease;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { paths } from '../../../routes/paths';
 import manropeWoff2 from './assets/Manrope-Variable.woff2';
@@ -13,13 +13,6 @@ const FOOTER_LINKS = [
   { label: 'Land', to: paths.land },
   { label: 'Insights', to: paths.insights },
   { label: 'Contact', to: paths.contact },
-];
-
-const ASSET_OPTIONS = [
-  'Industrial Land Parcel',
-  'Logistics & Warehousing',
-  'Manufacturing Campus',
-  'Built-to-Suit / JV',
 ];
 
 const FOOTER_CSS = `
@@ -851,43 +844,7 @@ function BhumeXLogo() {
 
 export default function BhumexFooter() {
   const footerRef = useRef<HTMLElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const inView = useFooterMotion(footerRef);
-
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [assetType, setAssetType] = useState(ASSET_OPTIONS[0]);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'error' | 'sent'>('idle');
-
-  useEffect(() => {
-    if (!dropdownOpen) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDropdownOpen(false);
-    };
-    document.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [dropdownOpen]);
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim()) {
-      setStatus('error');
-      return;
-    }
-    setStatus('sent');
-    setName('');
-    setEmail('');
-  };
 
   return (
     <footer ref={footerRef} className={`bf-footer${inView ? ' is-in' : ''}`}>
@@ -934,7 +891,7 @@ export default function BhumexFooter() {
             <p className="bf-tagline-italic">One platform. Every service. Zero gaps.</p>
             <div className="bf-socials" aria-label="BhumeX social and contact links">
               <a
-                href="https://wa.me/"
+                href="https://wa.me/919982699827"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bf-social-link"
@@ -974,6 +931,48 @@ export default function BhumexFooter() {
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com/company/buildwithbhumex/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bf-social-link"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.65"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+              <a
+                href="https://www.facebook.com/share/1SHYEd42BW/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bf-social-link"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.65"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                 </svg>
               </a>
               <a
@@ -1023,146 +1022,37 @@ export default function BhumexFooter() {
             </ul>
           </div>
 
-          {/* Column 3: Quick Site Brief */}
+          {/* Column 3: Reach Us */}
           <div className="bf-col bf-col--3">
-            <h4 className="bf-kicker">Quick Site Brief</h4>
-            <form className="bf-form" onSubmit={onSubmit} noValidate>
-              <label className="bf-field">
-                <svg
-                  className="bf-field-svg"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  stroke="#577181"
-                  strokeWidth="1.65"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="7.5" r="4" />
-                  <path d="M4 21v-1a8 6 0 0 1 16 0v1" />
-                </svg>
-                <input
-                  type="text"
-                  placeholder="Your name"
-                  aria-label="Your name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-              </label>
-
-              <label className="bf-field">
-                <svg
-                  className="bf-field-svg"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  stroke="#577181"
-                  strokeWidth="1.65"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
-                  <path d="m3 6 9 7 9-7" />
-                </svg>
-                <input
-                  type="email"
-                  placeholder="Work email"
-                  aria-label="Work email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </label>
-
-              <div
-                ref={dropdownRef}
-                className={`bf-dropdown${dropdownOpen ? ' active' : ''}`}
+            <h4 className="bf-kicker">Reach Us</h4>
+            <p className="bf-about-copy" style={{ marginBottom: '1rem' }}>
+              Ashok Nagar, Chennai, Tamil Nadu
+              <br />
+              <a
+                href="https://wa.me/919982699827"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#0c2230', fontWeight: 600, textDecoration: 'none' }}
               >
-                <button
-                  type="button"
-                  className="bf-dropdown-trigger"
-                  aria-haspopup="listbox"
-                  aria-expanded={dropdownOpen}
-                  aria-label="Requirement type"
-                  onClick={() => setDropdownOpen((prev) => !prev)}
-                >
-                  <svg
-                    className="bf-field-svg"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    stroke="#577181"
-                    strokeWidth="1.65"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 21V9l9-5 9 5v12" />
-                    <path d="M9 21v-6h6v6" />
-                  </svg>
-                  <span className="bf-dropdown-val">{assetType}</span>
-                  <svg
-                    className="bf-chevron-svg"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    stroke="#577181"
-                    strokeWidth="1.65"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                    viewBox="0 0 16 16"
-                    aria-hidden="true"
-                  >
-                    <path d="m4 6 4 4 4-4" />
-                  </svg>
-                </button>
-
-                <div className="bf-dropdown-menu" role="listbox" aria-label="Requirement type">
-                  {ASSET_OPTIONS.map((opt) => {
-                    const isSelected = opt === assetType;
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        role="option"
-                        aria-selected={isSelected}
-                        className={`bf-dropdown-option${isSelected ? ' is-selected' : ''}`}
-                        onClick={() => {
-                          setAssetType(opt);
-                          setDropdownOpen(false);
-                        }}
-                      >
-                        {opt}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <button type="submit" className="bf-submit">
-                <span>Send brief</span>
-                <svg
-                  className="bf-send-svg"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  stroke="#ffbd4c"
-                  strokeWidth="1.65"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M2 12h19m-7-7 7 7-7 7" />
-                </svg>
-              </button>
-
-              {status === 'error' && (
-                <p className="bf-msg bf-msg--err">Please enter your name and work email.</p>
-              )}
-              {status === 'sent' && (
-                <p className="bf-msg">Brief received — our team will reach out shortly.</p>
-              )}
-            </form>
+                +91 99826 99827
+              </a>
+            </p>
+            <Link to={paths.contact} className="bf-submit" style={{ textDecoration: 'none' }}>
+              <span>Book a site visit</span>
+              <svg
+                className="bf-send-svg"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                stroke="#ffbd4c"
+                strokeWidth="1.65"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M2 12h19m-7-7 7 7-7 7" />
+              </svg>
+            </Link>
           </div>
 
           {/* Column 4: Local Time & Warehouse */}

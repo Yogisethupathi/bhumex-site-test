@@ -4,7 +4,7 @@ export const services: Offering[] = [
   {
     slug: 'strategic-services',
     title: 'Strategic services',
-    image: '/service-strategic.jpg',
+    image: '/service-strategic.webp',
     text: 'Land aggregation, location intelligence and corridor analysis.',
     points: [
       'Acreage, road, water, power and labour mapping',
@@ -15,7 +15,7 @@ export const services: Offering[] = [
   {
     slug: 'legal-and-liaisoning',
     title: 'Legal and liaisoning',
-    image: '/service-legal.jpg',
+    image: '/service-legal.webp',
     text: 'Title verification, approvals and compliance strategy.',
     points: [
       'Title, zoning and litigation checks',
@@ -26,7 +26,7 @@ export const services: Offering[] = [
   {
     slug: 'infrastructure',
     title: 'Infrastructure development',
-    image: '/service-infra.jpg',
+    image: '/service-infra.webp',
     text: 'Industrial roads, utilities and logistics support.',
     points: [
       'Master planning',
@@ -37,7 +37,7 @@ export const services: Offering[] = [
   {
     slug: 'expansion-models',
     title: 'Expansion models',
-    image: '/valasai.jpg',
+    image: '/valasai.webp',
     text: 'Outright acquisition, JV development and lease structures.',
     points: [
       'Outright acquisition',
@@ -48,7 +48,7 @@ export const services: Offering[] = [
   {
     slug: 'integrated-delivery',
     title: 'Integrated delivery',
-    image: '/mannur.jpg',
+    image: '/mannur.webp',
     text: 'Single-window execution from site identification to handover.',
     points: [
       'Expansion demand and intelligence',

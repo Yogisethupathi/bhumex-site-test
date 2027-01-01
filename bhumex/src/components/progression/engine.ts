@@ -13,6 +13,7 @@ export type View = {
 };
 export type Frame = {
   yaw: number; tilt: number; zoom: number;
+  width: number; height: number;
   atHeight: (x:number,y:number,height:number)=>[number,number];
   project: (x: number, y: number, z: number) => {x: number; y: number};
 };
@@ -167,7 +168,7 @@ export function createEngine(canvas: HTMLCanvasElement, onViewChange: (frame: Fr
   const pointers = new Map<number,{x:number;y:number}>(), events = new AbortController();
   const oldTouchAction = canvas.style.touchAction;
   canvas.style.touchAction = 'none';
-  let width = 0, height = 0, raf = 0, last = 0, disposed = false, lost = false;
+  let width = 0, height = 0, raf = 0, last = 0, disposed = false, lost = false, inView = true;
 
   let usableW=1,usableH=1,offsetY=0, preset:View|undefined
   // Traffic doesn't change the projected extents. Cache them until the camera moves.
@@ -219,6 +220,7 @@ export function createEngine(canvas: HTMLCanvasElement, onViewChange: (frame: Fr
     renderer.draw(m,W,H);
     onViewChange({
       yaw,tilt,zoom,
+      width: w, height: h,
       // Intersect the orthographic screen ray with an arbitrary horizontal plane.
       atHeight: (x,y,height) => {
         const u=(2*x/w-1-m[12])/X
@@ -264,7 +266,7 @@ export function createEngine(canvas: HTMLCanvasElement, onViewChange: (frame: Fr
   function animate(now: number) {
     raf=0;
     if (disposed) return;
-    if (document.hidden) { last=0; return; }
+    if (document.hidden || !inView) { last=0; return; }
     const dt=last ? Math.max(1,now-last) : 16;
     last=now;
     const weight = pointers.size ? 1 : 1-Math.exp(-Math.min(dt,80)/104);
@@ -388,8 +390,14 @@ export function createEngine(canvas: HTMLCanvasElement, onViewChange: (frame: Fr
   }
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden) { last=0; }
-    else if (parts && updateParts) { last=0; request(); }
+    else if (inView && parts && updateParts) { last=0; request(); }
   }, {signal: events.signal});
+  const visObserver = new IntersectionObserver((entries)=>{
+    inView = entries[0]?.isIntersecting ?? true;
+    if (!inView) { last=0; }
+    else if (!document.hidden && parts && updateParts) { last=0; request(); }
+  }, { threshold: 0.01 });
+  visObserver.observe(canvas);
   const observer=new ResizeObserver(resize);
   observer.observe(canvas);
   return {
@@ -397,7 +405,7 @@ export function createEngine(canvas: HTMLCanvasElement, onViewChange: (frame: Fr
     destroy() {
       if (disposed) return;
       disposed=true;
-      events.abort();observer.disconnect();cancelAnimationFrame(raf);
+      events.abort();observer.disconnect();visObserver.disconnect();cancelAnimationFrame(raf);
       pointers.forEach((_,id)=>{if(canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);});
       pointers.clear();
       canvas.style.touchAction=oldTouchAction;

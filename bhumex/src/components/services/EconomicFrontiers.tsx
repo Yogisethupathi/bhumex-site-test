@@ -25,7 +25,7 @@ const FRONTIERS = [
     location: 'Vikkravandi',
     title: '»HIGHWAY LOGISTICS«',
     desc: 'Highway-led logistics intersection connecting major growth routes',
-    image: '/frontier-vikkravandi.jpg',
+    image: '/frontier-vikkravandi.webp',
     anim: 'ef-block--from-left',
     cls: 'ef-block--3',
   },

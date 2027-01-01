@@ -1,8 +1,10 @@
+import { lazy, Suspense } from 'react';
 import Hero from '../components/home/Hero';
 import HeroTextZoomSection from '../components/home/HeroTextZoomSection';
-import AboutSection from '../components/home/AboutSection';
-import BhumeXEnquiry from '../components/home/BhumeXEnquiry';
 import { usePageMeta } from '../hooks/usePageMeta';
+
+const AboutSection = lazy(() => import('../components/home/AboutSection'));
+const ClosingCta = lazy(() => import('../components/common/ClosingCta'));
 
 export default function HomePage() {
   usePageMeta({
@@ -15,8 +17,13 @@ export default function HomePage() {
     <>
       <Hero />
       <HeroTextZoomSection />
-      <AboutSection />
-      <BhumeXEnquiry />
+      <Suspense fallback={null}>
+        <AboutSection />
+        <ClosingCta
+          eyebrow="START A CONVERSATION"
+          headline="Strategic industrial land, ready for your next expansion."
+        />
+      </Suspense>
     </>
   );
 }

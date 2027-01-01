@@ -30,15 +30,20 @@ export default function HeroTextZoomSection() {
       });
       gsap.set(zoomWrap, { scale: 1, opacity: 1, transformOrigin: '50% 50%' });
 
+      const getDistance = () => {
+        const w = window.innerWidth;
+        return w >= 1024 ? 1.15 : w >= 768 ? 0.95 : 0.8;
+      };
+
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: () => `+=${Math.round(window.innerHeight * 2.4)}`,
+          end: () => `+=${Math.round(window.innerHeight * getDistance())}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.4,
+          scrub: 0.15,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },

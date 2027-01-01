@@ -1,12 +1,14 @@
 import { useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { BookOpen, Building2, CheckCircle2, Compass, MapPinned } from 'lucide-react';
 import content from '../data/bhumexContent.json';
+import { HeadingIcon } from '../components/common/HeadingIcon';
 import { paths } from '../routes/paths';
 import { useBhumexAnimations } from '../hooks/useBhumexAnimations';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { EditorialCta, ImageLightbox } from '../components/common/PagePrimitives';
 import Experience3DButton from '../components/common/Experience3DButton';
-import BhumeXEnquiry from '../components/home/BhumeXEnquiry';
+import ClosingCta from '../components/common/ClosingCta';
 
 export default function PropertyDetailPage() {
   const { slug } = useParams();
@@ -47,7 +49,7 @@ export default function PropertyDetailPage() {
           <p className="bx-lead bx-anim-text">{property.overview}</p>
         </div>
 
-        <div className="bx-stats" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+        <div className="bx-stats">
           <div className="bx-stat">
             <span className="bx-stat-num">{property.acres}</span>
             <span className="bx-stat-label">Indicative Extent</span>
@@ -71,7 +73,7 @@ export default function PropertyDetailPage() {
       <section className="bx-section bx-section--border">
         <div className="bx-anim-text-group" style={{ marginBottom: '1.5rem' }}>
           <span className="bx-eyebrow bx-anim-text">SITE LAYOUT</span>
-          <h2 className="bx-h2 bx-anim-text">Concept layout &amp; context</h2>
+          <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={MapPinned}>Concept layout &amp; context</HeadingIcon></h2>
         </div>
 
         <figure className="bx-media bx-media--contain bx-anim-image">
@@ -113,14 +115,14 @@ export default function PropertyDetailPage() {
         <div className="bx-split" style={{ alignItems: 'start' }}>
           <div className="bx-anim-text-group">
             <span className="bx-eyebrow bx-anim-text">LOCATION &amp; POTENTIAL</span>
-            <h2 className="bx-h2 bx-anim-text">Development context</h2>
+            <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={Compass}>Development context</HeadingIcon></h2>
             <p className="bx-lead bx-anim-text" style={{ marginBottom: '1.25rem' }}>{property.locationInfo}</p>
             <p className="bx-lead bx-anim-text">{property.developmentPotential}</p>
           </div>
 
           <div className="bx-anim-text-group">
             <span className="bx-eyebrow bx-anim-text">KEY HIGHLIGHTS</span>
-            <h2 className="bx-h2 bx-anim-text">Site overview points</h2>
+            <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={CheckCircle2}>Site overview points</HeadingIcon></h2>
             <ul className="bx-bullets bx-anim-text">
               {property.highlights.map((h) => (
                 <li key={h}>{h}</li>
@@ -141,7 +143,7 @@ export default function PropertyDetailPage() {
       <section className="bx-section bx-section--border">
         <div className="bx-anim-text-group" style={{ marginBottom: '2rem' }}>
           <span className="bx-eyebrow bx-anim-text">MORE SITES</span>
-          <h2 className="bx-h2 bx-anim-text">Related properties</h2>
+          <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={Building2}>Related properties</HeadingIcon></h2>
         </div>
         <div className="bx-grid-2 bx-anim-card-group">
           {relatedProperties.map((rel) => (
@@ -165,7 +167,7 @@ export default function PropertyDetailPage() {
         <section className="bx-section bx-section--border">
           <div className="bx-anim-text-group" style={{ marginBottom: '2rem' }}>
             <span className="bx-eyebrow bx-anim-text">FURTHER READING</span>
-            <h2 className="bx-h2 bx-anim-text">Related insights</h2>
+            <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={BookOpen}>Related insights</HeadingIcon></h2>
           </div>
           <div className="bx-grid-3 bx-anim-card-group">
             {relatedInsights.map((art) => (
@@ -184,8 +186,11 @@ export default function PropertyDetailPage() {
         </section>
       )}
 
-      {/* EXISTING ENQUIRY FORM */}
-      <BhumeXEnquiry />
+      {/* CLOSING CTA */}
+      <ClosingCta
+        eyebrow="SITE BRIEFING"
+        headline={`Interested in ${property.name}? Connect with our land desk.`}
+      />
 
       {lightboxOpen && (
         <ImageLightbox

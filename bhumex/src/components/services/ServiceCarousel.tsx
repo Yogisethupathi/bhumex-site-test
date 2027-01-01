@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { services } from '../../data/services';
 import { paths } from '../../routes/paths';
 import { image } from '../../utils/image';
 import './ServiceCarousel.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PER_PAGE = 3;
 const PAGES = Math.ceil(services.length / PER_PAGE);
@@ -41,7 +45,7 @@ export default function ServiceCarousel() {
     return () => io.disconnect();
   }, [page]);
 
-  // Smooth scroll-linked movement for the Prev/Next buttons (scrubbed by scroll position)
+  // Smooth scroll-linked movement for the Prev/Next buttons via GSAP ScrollTrigger
   useEffect(() => {
     const btns = btnsRef.current;
     const section = sectionRef.current;
@@ -50,30 +54,23 @@ export default function ServiceCarousel() {
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    let rafId = 0;
-    const update = () => {
-      const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const raw = (vh - rect.bottom) / (vh * 0.45);
-      const progress = Math.max(0, Math.min(1, raw));
-      const x = (1 - progress) * -28;
-      const y = (1 - progress) * 14;
-      btns.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-    };
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'bottom bottom',
+        end: () => `+=${Math.round((window.innerHeight || 800) * 0.45)}`,
+        scrub: true,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const progress = Math.max(0, Math.min(1, self.progress));
+          const x = (1 - progress) * -28;
+          const y = (1 - progress) * 14;
+          btns.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        },
+      });
+    }, sectionRef);
 
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
+    return () => ctx.revert();
   }, [page]);
 
   const changePage = (next: number) => {

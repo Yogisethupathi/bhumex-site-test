@@ -1,18 +1,22 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
+import { BarChart3, MapPin } from 'lucide-react';
 import { paths } from '../routes/paths';
 import content from '../data/bhumexContent.json';
 import { useBhumexAnimations } from '../hooks/useBhumexAnimations';
 import { usePageMeta } from '../hooks/usePageMeta';
 import Select from '../components/common/Select';
-import ScrollBasedVideoCom from '../components/property/ScrollBasedVideoCom';
+import BhumexLoader from '../components/common/BhumexLoader';
+import { HeadingIcon } from '../components/common/HeadingIcon';
 import {
   EditorialCta,
   FaqSection,
   HighlightHeading,
   StatsStrip,
 } from '../components/common/PagePrimitives';
+
+const ScrollBasedVideoCom = lazy(() => import('../components/property/ScrollBasedVideoCom'));
 
 const TYPE_OPTIONS = ['All types', 'Industrial', 'Manufacturing', 'Logistics'];
 const SIZE_OPTIONS = ['Any size', 'Under 100 acres', '100–150 acres', '150+ acres'];
@@ -118,7 +122,7 @@ export default function PropertiesPage() {
           </div>
           <figure className="bx-media bx-media--contain prop-intro-image" style={{ display: 'flex', justifyContent: 'center', background: 'transparent' }}>
             <img
-              src={`${import.meta.env.BASE_URL}assets/bhumex/web/bhumex-mascot.png`}
+              src={`${import.meta.env.BASE_URL}assets/bhumex/web/bhumex-mascot.webp`}
               alt="BhumeX mascot welcoming visitors"
               style={{ maxHeight: '340px', width: 'auto', objectFit: 'contain' }}
             />
@@ -132,7 +136,7 @@ export default function PropertiesPage() {
       <section className="bx-section bx-section--border">
         <div className="bx-anim-text-group" style={{ marginBottom: '1.5rem' }}>
           <span className="bx-eyebrow bx-anim-text">FEATURED SITES</span>
-          <h2 className="bx-h2 bx-anim-text">Five industrial land proposals</h2>
+          <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={MapPin}>Five industrial land proposals</HeadingIcon></h2>
         </div>
 
         <div className="bx-filter-bar">
@@ -197,7 +201,7 @@ export default function PropertiesPage() {
         <div className="bx-split">
           <div className="bx-anim-text-group">
             <span className="bx-eyebrow bx-anim-text">PORTFOLIO COMPARISON</span>
-            <h2 className="bx-h2 bx-anim-text">{properties.comparisonHeading}</h2>
+            <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={BarChart3}>{properties.comparisonHeading}</HeadingIcon></h2>
             <p className="bx-lead bx-anim-text">
               Compare acreage, corridor location and potential industrial applications across all five BhumeX sites.
             </p>

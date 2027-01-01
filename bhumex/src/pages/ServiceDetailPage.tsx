@@ -1,13 +1,15 @@
 import { useRef } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
+import { CheckSquare, ClipboardList, Workflow } from 'lucide-react';
 import content from '../data/bhumexContent.json';
+import { HeadingIcon } from '../components/common/HeadingIcon';
 import { services as legacyServices } from '../data/services';
 import { paths } from '../routes/paths';
 import OfferingDetailPage from './OfferingDetailPage';
 import { useBhumexAnimations } from '../hooks/useBhumexAnimations';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { EditorialCta } from '../components/common/PagePrimitives';
-import BhumeXEnquiry from '../components/home/BhumeXEnquiry';
+import ClosingCta from '../components/common/ClosingCta';
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
@@ -49,7 +51,7 @@ export default function ServiceDetailPage() {
         <div className={service.asset ? 'bx-split' : 'bx-grid-2'} style={{ alignItems: 'start' }}>
           <div className="bx-anim-text-group">
             <span className="bx-eyebrow bx-anim-text">SCOPE OF WORK</span>
-            <h2 className="bx-h2 bx-anim-text">What this stage covers</h2>
+            <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={ClipboardList}>What this stage covers</HeadingIcon></h2>
             <ul className="bx-bullets bx-anim-text">
               {service.scope.map((item) => (
                 <li key={item}>{item}</li>
@@ -60,7 +62,7 @@ export default function ServiceDetailPage() {
               PREPARATION CHECKLIST
             </span>
             <h2 className="bx-h2 bx-anim-text" style={{ fontSize: 'clamp(1.35rem, 2.1vw, 1.75rem)' }}>
-              What to prepare before starting
+              <HeadingIcon icon={CheckSquare}>What to prepare before starting</HeadingIcon>
             </h2>
             <ul className="bx-bullets bx-anim-text">
               {service.preparation.map((prep) => (
@@ -83,7 +85,7 @@ export default function ServiceDetailPage() {
       <section className="bx-section bx-section--border">
         <div className="bx-anim-text-group" style={{ marginBottom: '2rem' }}>
           <span className="bx-eyebrow bx-anim-text">COMPLETE WORKFLOW</span>
-          <h2 className="bx-h2 bx-anim-text">Other service stages</h2>
+          <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={Workflow}>Other service stages</HeadingIcon></h2>
         </div>
         <div className="bx-grid-2 bx-anim-card-group">
           {otherServices.map((other) => (
@@ -101,7 +103,10 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      <BhumeXEnquiry />
+      <ClosingCta
+        eyebrow="SPEAK WITH OUR TEAM"
+        headline={`Plan ${service.title.toLowerCase()} for your next site.`}
+      />
     </div>
   );
 }

@@ -1,10 +1,12 @@
 import { useRef } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
+import { BookOpen } from 'lucide-react';
 import content from '../data/bhumexContent.json';
+import { HeadingIcon } from '../components/common/HeadingIcon';
 import { useBhumexAnimations } from '../hooks/useBhumexAnimations';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { EditorialCta } from '../components/common/PagePrimitives';
-import BhumeXEnquiry from '../components/home/BhumeXEnquiry';
+import ClosingCta from '../components/common/ClosingCta';
 
 export default function InsightDetailPage() {
   const { slug } = useParams();
@@ -78,7 +80,7 @@ export default function InsightDetailPage() {
       <section className="bx-section bx-section--border">
         <div className="bx-anim-text-group" style={{ marginBottom: '2rem' }}>
           <span className="bx-eyebrow bx-anim-text">MORE GUIDES</span>
-          <h2 className="bx-h2 bx-anim-text">Continue reading</h2>
+          <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={BookOpen}>Continue reading</HeadingIcon></h2>
         </div>
         <div className="bx-grid-3 bx-anim-card-group">
           {otherArticles.map((other) => (
@@ -96,7 +98,10 @@ export default function InsightDetailPage() {
         </div>
       </section>
 
-      <BhumeXEnquiry />
+      <ClosingCta
+        eyebrow="LAND ADVISORY"
+        headline="Have questions about Tamil Nadu industrial corridors?"
+      />
     </div>
   );
 }

@@ -11,12 +11,31 @@ export default function GyroscopeCursor() {
 
     let targetX = -100;
     let targetY = -100;
-    let currentX = -100;
-    let currentY = -100;
     let currentAngle = -45;
     let targetAngle = -45;
     let visible = false;
     let rafId = 0;
+
+    const tick = () => {
+      rafId = 0;
+      if (document.hidden || !visible) return;
+
+      const diff = targetAngle - currentAngle;
+      if (Math.abs(diff) < 0.08) {
+        currentAngle = targetAngle;
+      } else {
+        currentAngle += diff * 0.65;
+        rafId = requestAnimationFrame(tick);
+      }
+
+      el.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%) rotate(${currentAngle}deg)`;
+    };
+
+    const scheduleTick = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
@@ -24,7 +43,6 @@ export default function GyroscopeCursor() {
       const dy = e.clientY - targetY;
       if (visible && Math.hypot(dx, dy) > 2) {
         const nextAngle = (Math.atan2(dy, dx) * 180) / Math.PI;
-        // Shortest angular delta to avoid spinning 360deg across -180/180
         const delta = Math.atan2(
           Math.sin(((nextAngle - targetAngle) * Math.PI) / 180),
           Math.cos(((nextAngle - targetAngle) * Math.PI) / 180)
@@ -34,32 +52,26 @@ export default function GyroscopeCursor() {
       targetX = e.clientX;
       targetY = e.clientY;
       if (!visible) {
-        currentX = targetX;
-        currentY = targetY;
         visible = true;
         el.style.opacity = '1';
       }
+      scheduleTick();
     };
 
     const onLeave = () => {
       visible = false;
       el.style.opacity = '0';
-    };
-
-    const tick = () => {
-      currentX = targetX;
-      currentY = targetY;
-      currentAngle += (targetAngle - currentAngle) * 0.65;
-      el.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%) rotate(${currentAngle}deg)`;
-      rafId = requestAnimationFrame(tick);
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('mouseleave', onLeave);
-    rafId = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       document.documentElement.classList.remove('bx-custom-cursor');
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('mouseleave', onLeave);

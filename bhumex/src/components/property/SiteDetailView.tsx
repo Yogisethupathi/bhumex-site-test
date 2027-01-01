@@ -5,10 +5,10 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 import './SiteDetailView.css';
 
 const DEFAULT_HIGHLIGHT_IMAGES = [
-  '/photo_2026-12-24_14-45-35 (2).jpg',
-  '/photo_2026-12-24_14-45-35.jpg',
-  '/melnallathur.jpg',
-  '/photo_2026-12-24_14-45-36 (2).jpg',
+  '/photo_2026-12-24_14-45-35 (2).webp',
+  '/photo_2026-12-24_14-45-35.webp',
+  '/melnallathur.webp',
+  '/photo_2026-12-24_14-45-36 (2).webp',
 ];
 
 function PossibilityIcon({ index }: { index: number }) {
@@ -188,9 +188,9 @@ export default function SiteDetailView() {
             <button
               type="button"
               className="sdv-cta-btn"
-              onClick={() => navigate(`${paths.contact}?${new URLSearchParams({ site: slug ?? '' })}`)}
+              onClick={() => navigate(paths.properties)}
             >
-              Contact
+              Explore Properties
             </button>
           </div>
         </section>

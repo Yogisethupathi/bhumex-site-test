@@ -1,0 +1,36 @@
+.bx-closing-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #0c2230;
+  color: #ffffff;
+  font-family: var(--bx-sans, 'Manrope', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.bx-closing-cta-btn:hover {
+  background: #133246;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.bx-closing-cta-btn:focus-visible {
+  outline: 2px solid #7137e6;
+  outline-offset: 3px;
+}
+
+.bx-closing-cta-btn__arrow {
+  color: #b5dc3f;
+  transition: transform 0.22s ease;
+}
+
+.bx-closing-cta-btn:hover .bx-closing-cta-btn__arrow {
+  transform: translateX(3px);
+}

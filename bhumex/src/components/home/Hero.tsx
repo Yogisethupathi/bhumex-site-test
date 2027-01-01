@@ -10,6 +10,7 @@ export default function Hero() {
         loop
         muted
         playsInline
+        preload="metadata"
         poster={image('hero')}
       >
         <source src={`${import.meta.env.BASE_URL}bhumex_ecr_web_720p.mp4`} type="video/mp4" />

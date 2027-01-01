@@ -13,27 +13,27 @@ const KEY_SECTORS: SectorCardData[] = [
   {
     slug: 'manufacturing',
     title: 'Manufacturing',
-    image: '/photo_2026-12-24_14-45-35.jpg',
+    image: '/photo_2026-12-24_14-45-35.webp',
   },
   {
     slug: 'logistics',
     title: 'Logistics and Warehousing',
-    image: '/photo_2026-12-24_14-45-35 (2).jpg',
+    image: '/photo_2026-12-24_14-45-35 (2).webp',
   },
   {
     slug: 'industrial-parks',
     title: 'Industrial and Technology Parks',
-    image: '/photo_2026-12-24_14-45-36 (2).jpg',
+    image: '/photo_2026-12-24_14-45-36 (2).webp',
   },
   {
     slug: 'healthcare-education',
     title: 'Healthcare and Education',
-    image: '/photo_2026-12-24_14-45-37.jpg',
+    image: '/photo_2026-12-24_14-45-37.webp',
   },
   {
     slug: 'renewable-energy',
     title: 'Renewable Energy',
-    image: '/photo_2026-12-24_14-45-37 (2).jpg',
+    image: '/photo_2026-12-24_14-45-37 (2).webp',
   },
 ];
 
@@ -93,14 +93,11 @@ export default function KeySectorsMarquee() {
     const measure = () => {
       const vw = viewport.clientWidth || 1000;
       const layout = getCardLayout(window.innerWidth);
-      const cardW = (vw - layout.gap * (Math.ceil(layout.visible) - 1)) / layout.visible;
-      track.style.setProperty('--ksm-card-w', `${Math.max(180, cardW)}px`);
-
-      const seqW = firstGroup.getBoundingClientRect().width + layout.gap;
-      if (seqW > 0) {
-        track.style.setProperty('--ksm-seq-w', `${seqW}px`);
-        track.style.setProperty('--ksm-dur', `${(seqW / layout.speed).toFixed(2)}s`);
-      }
+      const cardW = Math.max(180, (vw - layout.gap * (Math.ceil(layout.visible) - 1)) / layout.visible);
+      const seqW = KEY_SECTORS.length * (cardW + layout.gap);
+      track.style.setProperty('--ksm-card-w', `${cardW}px`);
+      track.style.setProperty('--ksm-seq-w', `${seqW}px`);
+      track.style.setProperty('--ksm-dur', `${(seqW / layout.speed).toFixed(2)}s`);
     };
 
     measure();
@@ -123,7 +120,7 @@ export default function KeySectorsMarquee() {
           tabIndex={isDuplicate ? -1 : undefined}
         >
           <div className="ksm-img-wrap">
-            <img src={resolveImg(sector.image)} alt={isDuplicate ? '' : sector.title} loading="lazy" />
+            <img src={resolveImg(sector.image)} alt={isDuplicate ? '' : sector.title} width={400} height={300} loading="lazy" decoding="async" />
           </div>
           <h3 className="ksm-title">{sector.title}</h3>
         </Link>

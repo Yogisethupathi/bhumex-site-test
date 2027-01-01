@@ -583,3 +583,13 @@
     max-width: 42px;
   }
 }
+
+.ab-presence-map {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  box-shadow: 0 18px 42px -18px rgba(12, 34, 48, 0.28);
+}
+
+.ab-presence-map:hover {
+  transform: scale(1.035) translateY(-4px);
+  box-shadow: 0 26px 54px -18px rgba(12, 34, 48, 0.38);
+}

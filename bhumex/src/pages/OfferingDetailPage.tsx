@@ -1,4 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { BarChart3, Layers, MapPin, Package } from 'lucide-react';
+import { HeadingIcon } from '../components/common/HeadingIcon';
 import type { Offering } from '../types/offering';
 import { getOfferingExtra } from '../data/offeringPackages';
 import { image } from '../utils/image';
@@ -18,7 +20,6 @@ export default function OfferingDetailPage({ items, back }: { items: Offering[];
   if (!item) return <Navigate to={back} replace />;
 
   const extra = getOfferingExtra(item.slug);
-  const enquireUrl = `${paths.contact}?${new URLSearchParams({ site: item.title })}`;
 
   return (
     <div className="odp-page">
@@ -46,7 +47,7 @@ export default function OfferingDetailPage({ items, back }: { items: Offering[];
         </div>
 
         <div className="odp-sec-head">
-          <h2>Indicative Land Packages</h2>
+          <h2><HeadingIcon icon={Package}>Indicative Land Packages</HeadingIcon></h2>
           <span>Illustrative Sample Tiers</span>
         </div>
         <div className="odp-packages">
@@ -68,16 +69,16 @@ export default function OfferingDetailPage({ items, back }: { items: Offering[];
               </div>
               <Link
                 className="odp-pkg-btn"
-                to={`${paths.contact}?${new URLSearchParams({ site: `${item.title} - ${pkg.name}` })}`}
+                to={paths.properties}
               >
-                Request this package →
+                Explore properties →
               </Link>
             </article>
           ))}
         </div>
 
         <div className="odp-sec-head">
-          <h2>Typical Land Usage Breakdown</h2>
+          <h2><HeadingIcon icon={BarChart3}>Typical Land Usage Breakdown</HeadingIcon></h2>
           <span>Master-Planning Benchmark</span>
         </div>
         <div className="odp-usage-grid">
@@ -107,7 +108,7 @@ export default function OfferingDetailPage({ items, back }: { items: Offering[];
         </div>
 
         <div className="odp-sec-head">
-          <h2>Core Applications</h2>
+          <h2><HeadingIcon icon={Layers}>Core Applications</HeadingIcon></h2>
           <span>{item.title}</span>
         </div>
         <div className="odp-points">
@@ -120,7 +121,7 @@ export default function OfferingDetailPage({ items, back }: { items: Offering[];
         </div>
 
         <div className="odp-sec-head">
-          <h2>Representative Corridors</h2>
+          <h2><HeadingIcon icon={MapPin}>Representative Corridors</HeadingIcon></h2>
           <span>Illustrative Availability</span>
         </div>
         <div className="odp-table-wrap">
@@ -152,8 +153,8 @@ export default function OfferingDetailPage({ items, back }: { items: Offering[];
             Share your acreage requirement, power load, and timeline. Our team will shortlist matching parcels and
             prepare a site-comparison dossier.
           </p>
-          <Link className="odp-cta-btn" to={enquireUrl}>
-            Enquire now →
+          <Link className="odp-cta-btn" to={paths.properties}>
+            Explore properties →
           </Link>
           <p className="odp-disclaimer">
             Sample package sizes, pricing bands, and usage splits are illustrative placeholder data. Verify current
