@@ -97,6 +97,21 @@ export function useBhumexAnimations(rootRef: RefObject<HTMLElement | null>, deps
         });
 
         select('.bx-num-list').forEach((list: HTMLElement) => {
+          gsap.fromTo(
+            list,
+            { '--bx-tl-progress': 0 },
+            {
+              '--bx-tl-progress': 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: list,
+                start: 'top 78%',
+                end: 'bottom 70%',
+                scrub: 0.25,
+              },
+            }
+          );
+
           const rows = list.querySelectorAll('.bx-num-row');
           if (!rows.length) return;
           gsap.from(rows, {

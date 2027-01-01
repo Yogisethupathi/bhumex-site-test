@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Navigation } from 'lucide-react';
 import './EconomicFrontiers.css';
 
 const FRONTIERS = [
@@ -141,9 +142,12 @@ export default function EconomicFrontiers() {
             style={{ transitionDelay: '220ms' }}
           >
             <h3>»Why Roads Matter«</h3>
-            <ul>
+            <ul className="!ml-0 list-none">
               {WHY_ROADS.map((pt) => (
-                <li key={pt}>{pt}</li>
+                <li key={pt} className="flex items-center gap-2">
+                  <Navigation size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+                  <span>{pt}</span>
+                </li>
               ))}
             </ul>
             <p>BhumeX builds the intelligence layer before the expansion wave arrives.</p>

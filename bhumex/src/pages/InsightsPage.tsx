@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BookOpen, Sparkles } from 'lucide-react';
+import { BookOpen, Search } from 'lucide-react';
 import { HeadingIcon } from '../components/common/HeadingIcon';
 import { corridors } from '../data/corridors';
 import content from '../data/bhumexContent.json';
@@ -340,7 +340,7 @@ export default function InsightsPage() {
             </div>
             <div className="bx-anim-text-group">
               <span className="bx-eyebrow bx-anim-text">FEATURED GUIDE</span>
-              <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={Sparkles}>{featured.title}</HeadingIcon></h2>
+              <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={Search}>{featured.title}</HeadingIcon></h2>
               <p className="bx-lead bx-anim-text" style={{ marginBottom: '1.75rem' }}>
                 {featured.summary}
               </p>

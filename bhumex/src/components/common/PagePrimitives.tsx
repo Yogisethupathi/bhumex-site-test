@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { HelpCircle } from 'lucide-react';
 import { HeadingIcon } from './HeadingIcon';
@@ -9,14 +9,21 @@ export function HighlightHeading({
   text,
   highlight,
   className = '',
+  suffix,
 }: {
   as?: 'h1' | 'h2';
   text: string;
   highlight?: string;
   className?: string;
+  suffix?: ReactNode;
 }) {
   if (!highlight || !text.includes(highlight)) {
-    return <Tag className={className}>{text}</Tag>;
+    return (
+      <Tag className={className}>
+        {text}
+        {suffix}
+      </Tag>
+    );
   }
   const idx = text.indexOf(highlight);
   const before = text.slice(0, idx);
@@ -26,6 +33,7 @@ export function HighlightHeading({
       {before}
       <em>{highlight}</em>
       {after}
+      {suffix}
     </Tag>
   );
 }

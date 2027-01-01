@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { MapPin, Workflow } from 'lucide-react';
+import { MapPin, TrendingUp, Workflow } from 'lucide-react';
 import { HeadingIcon } from '../components/common/HeadingIcon';
 import content from '../data/bhumexContent.json';
 import { useBhumexAnimations } from '../hooks/useBhumexAnimations';
@@ -551,6 +551,15 @@ export default function AboutPage() {
               className="bx-h2 bx-anim-text"
               text={about.heading}
               highlight={about.highlight}
+              suffix={
+                <TrendingUp
+                  size={24}
+                  strokeWidth={1.8}
+                  className="inline-block align-middle"
+                  style={{ marginLeft: '12px', color: '#78be20' }}
+                  aria-hidden="true"
+                />
+              }
             />
             {about.paragraphs.map((p) => (
               <p className="bx-lead bx-anim-text" key={p} style={{ marginBottom: '1rem' }}>
@@ -622,7 +631,12 @@ export default function AboutPage() {
 
             <div className="bx-anim-text-group">
               <span className="bx-eyebrow bx-anim-text">OUR PRESENCE</span>
-              <h2 className="bx-h2 bx-anim-text"><HeadingIcon icon={MapPin}>Five strategic sites across Tamil Nadu</HeadingIcon></h2>
+              <h2
+                className="bx-h2 bx-anim-text md:whitespace-nowrap"
+                style={{ fontSize: 'clamp(1.45rem, 2.25vw, 2.1rem)' }}
+              >
+                <HeadingIcon icon={MapPin}>Five strategic sites across Tamil Nadu</HeadingIcon>
+              </h2>
               <p className="bx-lead bx-anim-text" style={{ marginBottom: '1.25rem' }}>
                 Our portfolio spans Kunnavakkam, Pondur, Valasaivettikadu, Melnallathur and Mannur. Each project presents a different combination of land area, access and scope for expansion.
               </p>

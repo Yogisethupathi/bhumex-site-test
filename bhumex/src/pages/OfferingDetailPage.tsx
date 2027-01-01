@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { BarChart3, Layers, MapPin, Package } from 'lucide-react';
+import { BarChart3, Layers, MapPin, Navigation, Package } from 'lucide-react';
 import { HeadingIcon } from '../components/common/HeadingIcon';
 import type { Offering } from '../types/offering';
 import { getOfferingExtra } from '../data/offeringPackages';
@@ -59,8 +59,14 @@ export default function OfferingDetailPage({ items, back }: { items: Offering[];
               <div className="odp-pkg-price">{pkg.priceBand}</div>
               <p className="odp-pkg-desc">{pkg.summary}</p>
               <ul className="odp-pkg-specs">
-                <li><strong>Access:</strong> {pkg.frontage}</li>
-                <li><strong>Utilities:</strong> {pkg.utilities}</li>
+                <li className="flex items-center gap-2">
+                  <Navigation size={13} strokeWidth={1.75} className="shrink-0 text-[#5328c8]" aria-hidden="true" />
+                  <span><strong>Access:</strong> {pkg.frontage}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Navigation size={13} strokeWidth={1.75} className="shrink-0 text-[#5328c8]" aria-hidden="true" />
+                  <span><strong>Utilities:</strong> {pkg.utilities}</span>
+                </li>
               </ul>
               <div className="odp-tags">
                 {pkg.idealFor.map(tag => (

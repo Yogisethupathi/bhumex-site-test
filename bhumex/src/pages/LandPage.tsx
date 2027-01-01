@@ -205,7 +205,7 @@ export default function LandPage() {
               <h1>
                 Room to build
                 <br />
-                what comes next.
+                what comes next?
               </h1>
               <p>137 acres of land, planned as nine plots and served by 60 ft roads.</p>
               <div className="mn-btns">

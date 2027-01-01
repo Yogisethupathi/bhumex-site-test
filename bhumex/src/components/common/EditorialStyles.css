@@ -280,9 +280,10 @@
   background: transparent;
   border: 0;
   border-top: 1px solid #e4e7ec;
+  border-radius: 10px;
   box-shadow: none;
-  padding: 1.5rem 0 0;
-  transition: border-color 250ms ease, transform 250ms ease;
+  padding: 1.5rem 1.15rem;
+  transition: border-color 250ms ease, transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease;
 }
 
 .bx-card .bx-media img {
@@ -291,7 +292,8 @@
 
 .bx-card:hover {
   transform: translateY(-2px);
-  box-shadow: none;
+  background: #ffffff;
+  box-shadow: 0 14px 32px -12px rgba(8, 30, 50, 0.12);
   border-top-color: #7137e6;
 }
 
@@ -376,9 +378,41 @@
 
 /* Numbered rows (Services, Land applications) */
 .bx-num-list {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  padding-left: 1.25rem;
+  --bx-tl-progress: 0;
+}
+
+.bx-num-list::before,
+.bx-num-list::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.bx-num-list::before {
+  background: rgba(8, 30, 50, 0.08);
+}
+
+.bx-num-list::after {
+  background: linear-gradient(180deg, #6c30fc 0%, #9ce029 100%);
+  transform-origin: top center;
+  transform: scaleY(var(--bx-tl-progress, 0));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-num-list::after {
+    transform: scaleY(1);
+  }
 }
 
 .bx-num-row {
@@ -398,8 +432,8 @@
 }
 
 .bx-num-row:hover {
-  transform: none;
-  box-shadow: none;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -10px rgba(8, 30, 50, 0.1);
   border-color: rgba(108, 48, 252, 0.35);
   background: #fafbfe;
 }
